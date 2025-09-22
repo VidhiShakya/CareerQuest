@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerQuest — Discover Your Unique Path</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+            color: #e6f1ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -2;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 47, 0.7);
+            z-index: -1;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px; /* Added subtle letter spacing */
+        }
+        .hero-canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1; /* Above video overlay */
+        }
+        .navbar-scrolled {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 246, 255, 0.1);
+        }
+        .glow-button {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            box-shadow: 0 0 15px #00f6ff, 0 0 25px #a259ff;
+            transition: all 0.3s ease-in-out;
+        }
+        .glow-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 25px #00f6ff, 0 0 45px #a259ff;
+        }
+        .card {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            border-radius: 1rem;
+        }
+        .holographic-panel {
+            background: rgba(0, 119, 255, 0.1);
+            border: 1px solid rgba(0, 191, 255, 0.5);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        .holographic-panel:hover {
+            transform: rotateY(10deg) rotateX(5deg);
+        }
+        .timeline-milestone {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid #00f6ff;
+        }
+        .timeline-milestone::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #00f6ff;
+            border: 3px solid #0a192f;
+            box-shadow: 0 0 10px #00f6ff;
+        }
+        
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 191, 255, 0.15), 0 0 30px rgba(162, 89, 255, 0.1);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(20px) translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            animation: floatingMenu 3s ease-in-out infinite;
+        }
+        
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) translateY(0);
+        }
+        
+        .profile-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(0, 246, 255, 0.3);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            color: #e6f1ff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: none;
+            background: transparent;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(30px);
+            animation: slideInItem 0.5s ease forwards;
+        }
+        
+        .dropdown-item:nth-child(1) { animation-delay: 0.1s; }
+        .dropdown-item:nth-child(2) { animation-delay: 0.15s; }
+        .dropdown-item:nth-child(3) { animation-delay: 0.2s; }
+        .dropdown-item:nth-child(4) { animation-delay: 0.25s; }
+        .dropdown-item:nth-child(5) { animation-delay: 0.3s; }
+        .dropdown-item:nth-child(6) { animation-delay: 0.35s; }
+        
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .dropdown-item:hover {
+            color: #00f6ff;
+            background: rgba(0, 246, 255, 0.05);
+            transform: translateX(5px) scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 246, 255, 0.2);
+            border-radius: 0.5rem;
+        }
+        
+        .dropdown-item:hover::before {
+            left: 100%;
+        }
+        
+        .dropdown-item:active {
+            transform: translateX(3px) scale(0.98);
+            background: rgba(0, 246, 255, 0.1);
+        }
+        
+        .dropdown-item-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            filter: drop-shadow(0 0 5px rgba(0, 246, 255, 0.5));
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.3), transparent);
+            margin: 0.5rem 0;
+        }
+        
+        .profile-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-button:hover .profile-avatar {
+            box-shadow: 0 0 20px rgba(0, 246, 255, 0.6), 0 0 40px rgba(162, 89, 255, 0.3);
+        }
+        
+        .profile-avatar {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animations */
+        @keyframes floatingMenu {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        @keyframes slideInItem {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .profile-dropdown {
+                right: -1rem;
+                min-width: 200px;
+                margin-top: 0.25rem;
+            }
+            
+            .dropdown-item {
+                padding: 0.875rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        .section-title {
+            text-shadow: 0 0 10px rgba(0, 246, 255, 0.7);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        .globe-container {
+            width: 300px;
+            height: 300px;
+            margin: auto;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .globe-container {
+                width: 400px;
+                height: 400px;
+            }
+        }
+        
+        /* Enhanced Card Styles */
+        .college-card {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.9) 0%, rgba(16, 35, 70, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 246, 255, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .college-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 246, 255, 0.5);
+            box-shadow: 0 25px 50px rgba(0, 246, 255, 0.15), 0 0 30px rgba(162, 89, 255, 0.1);
+        }
+        .ranking-badge {
+            background: linear-gradient(135deg, #00f6ff 0%, #0099cc 100%);
+            animation: glow-pulse 2s ease-in-out infinite alternate;
+            box-shadow: 0 0 15px rgba(0, 246, 255, 0.4);
+        }
+        @keyframes glow-pulse {
+            from { 
+                box-shadow: 0 0 15px rgba(0, 246, 255, 0.4);
+                transform: scale(1);
+            }
+            to { 
+                box-shadow: 0 0 25px rgba(0, 246, 255, 0.6);
+                transform: scale(1.05);
+            }
+        }
+        
+        /* Quick Actions Grid Enhancement */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Card Content Layout */
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+        
+        .card-icon-wrapper {
+            transition: all 0.3s ease;
+        }
+        
+        .college-card:hover .card-icon-wrapper {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .card-button {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .card-button:hover::before {
+            left: 100%;
+        }
+        
+        .card-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 246, 255, 0.3);
+        }
+        
+        /* Icon Animations */
+        .icon-bounce {
+            animation: iconBounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconBounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <video autoplay muted playsinline class="background-video" id="background-video">
+        <source src="https://cdn.pixabay.com/video/2016/08/22/4760-179739327_large.mp4" type="video/mp4">
+    </video>
+
+    <!-- Global Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[9999] transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="flex items-center space-x-3">
+                        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00F6FF" />
+                                    <stop offset="100%" stop-color="#A259FF" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#logoGradient)" d="M50,5 C25.1,5 5,25.1 5,50 C5,74.9 25.1,95 50,95 C74.9,95 95,74.9 95,50 C95,25.1 74.9,5 50,5 Z M50,85 C30.7,85 15,69.3 15,50 C15,30.7 30.7,15 50,15 C69.3,15 85,30.7 85,50 C85,69.3 69.3,85 50,85 Z" />
+                            <path fill="url(#logoGradient)" d="M55,55 L75,75 L67,83 L47,63 C51.2,59.3 53.8,54.4 54.8,49 L65,49 L65,41 L54.8,41 C53.8,35.6 51.2,30.7 47,27 L67,7 L75,15 L55,35 C59.6,38.3 62.9,43.3 64,49 L80,49 L80,51 L64,51 C62.9,56.7 59.6,61.7 55,65 Z" transform="rotate(10 50 50)" />
+                        </svg>
+                        <span class="font-orbitron text-xl font-bold text-white">CareerQuest</span>
+                    </a>
+                </div>
+
+                <!-- Centered Desktop Links -->
+                <div class="hidden md:flex flex-grow justify-center">
+                    <div class="flex items-baseline space-x-6">
+                        <a href="#" class="nav-link text-gray-300 font-orbitron active">Home</a>
+                        <a href="/quiz" class="nav-link text-gray-300 font-orbitron">Quiz</a>
+                        <a href="#roadmap" class="nav-link text-gray-300 font-orbitron">Paths</a>
+                        <a href="#colleges" class="nav-link text-gray-300 font-orbitron">Colleges</a>
+                        <a href="#timeline" class="nav-link text-gray-300 font-orbitron">Timeline</a>
+                        <a href="#impact" class="nav-link text-gray-300 font-orbitron">Impact</a>
+                    </div>
+                </div>
+
+                <!-- Right Aligned Profile Button -->
+                <div class="hidden md:flex items-center relative">
+                    <button id="profileButton" class="profile-button flex items-center space-x-3 text-gray-300 hover:text-white transition-colors">
+                        <span class="font-orbitron">Profile</span>
+                        <div class="profile-avatar w-10 h-10 rounded-full bg-gray-700 overflow-hidden ring-2 ring-offset-2 ring-offset-gray-900 ring-cyan-500">
+                            <img src="https://placehold.co/40x40/9CA3AF/FFFFFF?text=P" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                    </button>
+                    
+                    <!-- Profile Dropdown Menu -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <a href="/register" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Sign Up
+                        </a>
+                        
+                        <a href="/login" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Login
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <a href="/dashboard" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        
+                        <a href="/quiz" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                            </svg>
+                            Start Quiz
+                        </a>
+                        
+                        <a href="#settings" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                            </svg>
+                            Settings
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <button class="dropdown-item" onclick="logout()">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hamburger Menu Button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-button" type="button" class="bg-gray-800/50 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700/50 focus:outline-none">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden navbar-scrolled" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Home</a>
+                <a href="/quiz" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Quiz</a>
+                <a href="#roadmap" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Paths</a>
+                <a href="#colleges" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Colleges</a>
+                <a href="#timeline" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Timeline</a>
+                <a href="#impact" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Impact</a>
+                
+                <!-- Mobile Profile Section -->
+                <div class="border-t border-gray-600 mt-4 pt-4">
+                    <div class="flex items-center justify-center mb-3">
+                        <div class="w-12 h-12 rounded-full bg-gray-700 overflow-hidden ring-2 ring-cyan-500">
+                            <img id="mobileAvatar" src="https://placehold.co/48x48/9CA3AF/FFFFFF?text=P" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                        <span id="mobileProfileName" class="ml-3 text-white font-orbitron">Profile</span>
+                    </div>
+                    <a href="/login" id="mobileLogin" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-sm font-orbitron">Login</a>
+                    <a href="/register" id="mobileSignup" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-sm font-orbitron">Sign Up</a>
+                    <a href="/dashboard" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-sm font-orbitron">Dashboard</a>
+                    <button id="mobileLogout" onclick="logout()" class="text-gray-300 hover:text-cyan-400 block w-full px-3 py-2 rounded-md text-sm font-orbitron text-left" style="display: none;">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <header class="relative w-full h-screen flex items-center justify-center text-center overflow-hidden">
+        <div class="hero-canvas-container" id="hero-canvas-container"></div>
+        <div class="relative z-10 p-4">
+            <div class="flex justify-center mb-4">
+                <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradientHero" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00F6FF" />
+                            <stop offset="100%" stop-color="#A259FF" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#logoGradientHero)" d="M50,5 C25.1,5 5,25.1 5,50 C5,74.9 25.1,95 50,95 C74.9,95 95,74.9 95,50 C95,25.1 74.9,5 50,5 Z M50,85 C30.7,85 15,69.3 15,50 C15,30.7 30.7,15 50,15 C69.3,15 85,30.7 85,50 C85,69.3 69.3,85 50,85 Z" />
+                    <path fill="url(#logoGradientHero)" d="M55,55 L75,75 L67,83 L47,63 C51.2,59.3 53.8,54.4 54.8,49 L65,49 L65,41 L54.8,41 C53.8,35.6 51.2,30.7 47,27 L67,7 L75,15 L55,35 C59.6,38.3 62.9,43.3 64,49 L80,49 L80,51 L64,51 C62.9,56.7 59.6,61.7 55,65 Z" transform="rotate(10 50 50)" />
+                </svg>
+            </div>
+            <h1 class="font-orbitron text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-tight mb-4" style="text-shadow: 0 0 20px rgba(0, 191, 255, 0.8);">
+                Career<span class="text-gradient">Quest</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-300 mb-8">
+                Discover your unique path. Explore careers, colleges, and opportunities tailored to you.
+            </p>
+            <button class="glow-button text-white font-bold py-3 px-8 rounded-full text-lg">
+                Start Your Journey
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+
+        <!-- Interactive Storytelling Intro -->
+        <section class="min-h-screen py-20 px-4 text-center flex items-center justify-center">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 section-title text-cyan-400 font-orbitron">Every Path Begins with a Choice</h2>
+                <p class="text-lg md:text-xl text-gray-300">
+                    Dive into an interactive journey where your passions meet real-world possibilities. Uncover the careers and courses that align with your strengths and dreams.
+                </p>
+            </div>
+        </section>
+
+        <!-- Quick Actions Section -->
+        <section class="py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-cyan-400 font-orbitron">Quick Actions</h2>
+                    <p class="text-gray-300 text-lg">Get started with your career exploration journey</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-cyan-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="quick-actions-grid">
+                    <!-- Take Career Quiz Card -->
+                    <div class="college-card rounded-2xl p-8 group cursor-pointer" onclick="window.location.href='/quiz'">
+                        <div class="card-content">
+                            <div class="text-center mb-6">
+                                <div class="card-icon-wrapper">
+                                    <div class="ranking-badge w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce">
+                                        <svg class="w-10 h-10 text-slate-900" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-cyan-400 mb-4 font-orbitron">Take Career Quiz</h3>
+                                <p class="text-gray-300 leading-relaxed">Discover careers that match your interests, skills, and personality through our comprehensive assessment.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="card-button text-white px-8 py-3 rounded-lg font-medium text-center relative overflow-hidden">
+                                    Start Quiz
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explore Careers Card -->
+                    <div class="college-card rounded-2xl p-8 group cursor-pointer" onclick="window.location.href='/careers'">>
+                        <div class="card-content">
+                            <div class="text-center mb-6">
+                                <div class="card-icon-wrapper">
+                                    <div class="ranking-badge w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce" style="animation-delay: 0.2s;">
+                                        <svg class="w-10 h-10 text-slate-900" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h4a1 1 0 010 2H6.414l2.293 2.293a1 1 0 01-1.414 1.414L5 6.414V8a1 1 0 01-2 0V4zm9 1a1 1 0 010-2h4a1 1 0 011 1v4a1 1 0 01-2 0V6.414l-2.293 2.293a1 1 0 11-1.414-1.414L13.586 5H12zm-9 7a1 1 0 012 0v1.586l2.293-2.293a1 1 0 111.414 1.414L6.414 15H8a1 1 0 010 2H4a1 1 0 01-1-1v-4zm13-1a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 010-2h1.586l-2.293-2.293a1 1 0 111.414-1.414L15.586 13V12a1 1 0 011-1z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-cyan-400 mb-4 font-orbitron">Explore Careers</h3>
+                                <p class="text-gray-300 leading-relaxed">Browse through hundreds of career options with detailed information about roles, salaries, and growth prospects.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="card-button text-white px-8 py-3 rounded-lg font-medium text-center relative overflow-hidden">
+                                    Browse Careers
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search Colleges Card -->
+                    <div class="college-card rounded-2xl p-8 group cursor-pointer" onclick="window.location.href='/colleges'">
+                        <div class="card-content">
+                            <div class="text-center mb-6">
+                                <div class="card-icon-wrapper">
+                                    <div class="ranking-badge w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4 icon-bounce" style="animation-delay: 0.4s;">
+                                        <svg class="w-10 h-10 text-slate-900" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.75 2.524z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <h3 class="text-2xl font-bold text-cyan-400 mb-4 font-orbitron">Search Colleges</h3>
+                                <p class="text-gray-300 leading-relaxed">Find the perfect college for your goals with NIRF rankings, course details, fees, and admission requirements.</p>
+                            </div>
+                            <div class="mt-auto">
+                                <div class="card-button text-white px-8 py-3 rounded-lg font-medium text-center relative overflow-hidden">
+                                    Browse Colleges
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 1: Career Quest Quiz -->
+        <section id="quiz" class="relative py-20 px-4 overflow-hidden">
+            <div class="container mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-6 section-title text-cyan-400 font-orbitron">Pathfinder Quiz</h2>
+                <p class="text-center text-lg text-gray-300 mb-8 max-w-3xl mx-auto">Answer a few quick questions and let CareerQuest illuminate the paths that best suit your skills, interests, and aspirations.</p>
+                <div class="card max-w-3xl mx-auto p-8">
+                    <div class="mb-6">
+                        <div class="flex justify-between mb-1 text-white font-semibold">
+                            <span>Question 3/10</span>
+                            <span>Progress</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-400 h-2.5 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </div>
+                    <div class="holographic-panel p-6 rounded-lg text-center">
+                        <h3 class="text-2xl font-semibold mb-6 text-white">When faced with a complex problem, you prefer to:</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="bg-blue-500/30 hover:bg-blue-500/50 border border-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors">Analyze it logically step-by-step.</button>
+                            <button class="bg-blue-500/30 hover:bg-blue-500/50 border border-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors">Brainstorm creative, out-of-the-box solutions.</button>
+                            <button class="bg-blue-500/30 hover:bg-blue-500/50 border border-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors">Collaborate with others to find a solution.</button>
+                            <button class="bg-blue-500/30 hover:bg-blue-500/50 border border-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors">Experiment with hands-on trial and error.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Path-to-Possibility Maps -->
+        <section id="roadmap" class="py-20 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-12 section-title text-cyan-400 font-orbitron">Your Future Pathways</h2>
+                <div class="card p-8">
+                    <p class="text-lg text-gray-300 mb-8">Explore a dynamic map of your potential futures. Each pathway shows the courses, careers, and opportunities that unfold from your choices, helping you make informed decisions.</p>
+                     <div class="flex flex-col md:flex-row items-center justify-center space-y-8 md:space-y-0 md:space-x-8 text-white">
+                        <!-- Path Node -->
+                        <div class="group relative text-center">
+                            <div class="w-32 h-32 bg-cyan-500/20 border-2 border-cyan-500 rounded-full flex items-center justify-center text-lg font-bold shadow-lg shadow-cyan-500/20">Course:<br>B.Tech CSE</div>
+                            <div class="absolute top-1/2 left-full w-16 h-1 bg-cyan-500 hidden md:block"></div>
+                            <div class="absolute top-full left-1/2 w-1 h-8 bg-cyan-500 md:hidden"></div>
+                        </div>
+
+                        <!-- Career Options -->
+                        <div class="flex flex-col space-y-4">
+                             <div class="group relative">
+                                <div class="holographic-panel py-2 px-6 rounded-lg cursor-pointer">Software Dev</div>
+                                <div class="absolute left-full top-1/2 transform -translate-y-1/2 ml-4 w-64 card p-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+                                    <h4 class="font-bold text-cyan-400">Software Developer</h4>
+                                    <p class="text-sm">Avg. Salary: ₹8-15 LPA</p>
+                                    <p class="text-sm">Build and maintain web/mobile apps.</p>
+                                </div>
+                            </div>
+                           <div class="group relative">
+                                <div class="holographic-panel py-2 px-6 rounded-lg cursor-pointer">Data Scientist</div>
+                                 <div class="absolute left-full top-1/2 transform -translate-y-1/2 ml-4 w-64 card p-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+                                    <h4 class="font-bold text-cyan-400">Data Scientist</h4>
+                                    <p class="text-sm">Avg. Salary: ₹10-25 LPA</p>
+                                    <p class="text-sm">Analyze data to find insights.</p>
+                                </div>
+                            </div>
+                             <div class="group relative">
+                                <div class="holographic-panel py-2 px-6 rounded-lg cursor-pointer">Cybersecurity</div>
+                                <div class="absolute left-full top-1/2 transform -translate-y-1/2 ml-4 w-64 card p-4 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
+                                    <h4 class="font-bold text-cyan-400">Cybersecurity Analyst</h4>
+                                    <p class="text-sm">Avg. Salary: ₹7-18 LPA</p>
+                                    <p class="text-sm">Protect computer systems and networks.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Nearby Colleges Finder -->
+        <section id="colleges" class="relative py-20 px-4 overflow-hidden">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-12 section-title text-cyan-400 font-orbitron">Discover Colleges Near You</h2>
+                <div class="card grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-8">
+                    <div class="globe-container" id="globe-container">
+                         <!-- 3D Globe will be rendered here -->
+                         <p class="text-gray-400">Loading 3D Globe...</p>
+                    </div>
+                    <div>
+                        <p class="text-lg text-gray-300 mb-6">Locate top government colleges in your area and explore the programs that align with your career journey.</p>
+                        <div class="text-left space-y-4">
+                            <div class="holographic-panel p-4 rounded-lg cursor-pointer">
+                                <h4 class="font-semibold text-cyan-400">IIT Delhi</h4>
+                                <p class="text-sm">New Delhi, Delhi</p>
+                            </div>
+                            <div class="holographic-panel p-4 rounded-lg cursor-pointer">
+                                <h4 class="font-semibold text-cyan-400">NIT Trichy</h4>
+                                <p class="text-sm">Tiruchirappalli, Tamil Nadu</p>
+                            </div>
+                            <div class="holographic-panel p-4 rounded-lg cursor-pointer">
+                                <h4 class="font-semibold text-cyan-400">AIIMS New Delhi</h4>
+                                <p class="text-sm">New Delhi, Delhi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Timeline Tracker -->
+        <section id="timeline" class="py-20 px-4">
+            <div class="container mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-8 section-title text-cyan-400 font-orbitron">Step-by-Step Career Journey</h2>
+                <p class="text-center text-lg text-gray-300 mb-12 max-w-3xl mx-auto">Follow a clear roadmap from entrance exams to admissions and beyond. Each milestone guides you closer to your dream career.</p>
+                <div class="relative wrap overflow-hidden p-10 h-full">
+                    <div class="border-2-2 absolute border-opacity-20 border-gray-700 h-full border" style="left: 50%"></div>
+                    <!-- Right Timeline -->
+                    <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-20 flex items-center order-1 bg-cyan-400 shadow-xl w-8 h-8 rounded-full" style="box-shadow: 0 0 15px #00f6ff;">
+                            <h1 class="mx-auto font-semibold text-lg text-gray-900">1</h1>
+                        </div>
+                        <div class="order-1 card w-5/12 px-6 py-4">
+                            <h3 class="mb-3 font-bold text-cyan-400 text-xl">JEE Mains Application</h3>
+                            <p class="text-sm leading-snug tracking-wide text-gray-300">November 2024</p>
+                        </div>
+                    </div>
+                     <!-- Left Timeline -->
+                    <div class="mb-8 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                        <div class="order-1 w-5/12"></div>
+                         <div class="z-20 flex items-center order-1 bg-cyan-400 shadow-xl w-8 h-8 rounded-full" style="box-shadow: 0 0 15px #00f6ff;">
+                            <h1 class="mx-auto font-semibold text-lg text-gray-900">2</h1>
+                        </div>
+                        <div class="order-1 card w-5/12 px-6 py-4">
+                            <h3 class="mb-3 font-bold text-cyan-400 text-xl">Exam Period</h3>
+                            <p class="text-sm leading-snug tracking-wide text-gray-300">January - April 2025</p>
+                        </div>
+                    </div>
+                    <!-- Right Timeline -->
+                     <div class="mb-8 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 w-5/12"></div>
+                         <div class="z-20 flex items-center order-1 bg-cyan-400 shadow-xl w-8 h-8 rounded-full" style="box-shadow: 0 0 15px #00f6ff;">
+                            <h1 class="mx-auto font-semibold text-lg text-gray-900">3</h1>
+                        </div>
+                        <div class="order-1 card w-5/12 px-6 py-4">
+                            <h3 class="mb-3 font-bold text-cyan-400 text-xl">Counseling & Admissions</h3>
+                            <p class="text-sm leading-snug tracking-wide text-gray-300">June - July 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Impact Section -->
+        <section id="impact" class="relative py-20 px-4 overflow-hidden">
+            <div class="container mx-auto">
+                <h2 class="text-3xl md:text-5xl font-bold text-center mb-12 section-title text-cyan-400 font-orbitron">Empowering Students</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-white mb-6 font-orbitron">Join a Thriving Community</h3>
+                        <div class="flex justify-center -space-x-4">
+                            <img class="w-20 h-20 border-4 border-cyan-400 rounded-full object-cover" src="https://placehold.co/100x100/3B82F6/FFFFFF?text=A" alt="avatar">
+                            <img class="w-20 h-20 border-4 border-cyan-400 rounded-full object-cover" src="https://placehold.co/100x100/F59E0B/FFFFFF?text=B" alt="avatar">
+                            <img class="w-20 h-20 border-4 border-cyan-400 rounded-full object-cover" src="https://placehold.co/100x100/10B981/FFFFFF?text=C" alt="avatar">
+                             <img class="w-20 h-20 border-4 border-cyan-400 rounded-full object-cover" src="https://placehold.co/100x100/EC4899/FFFFFF?text=D" alt="avatar">
+                        </div>
+                        <p class="mt-6 text-lg text-gray-300">Thousands of students are navigating their future with confidence, finding courses and careers that truly match their talents.</p>
+                    </div>
+                    <div class="card p-8">
+                        <h3 class="text-2xl font-bold text-white mb-6 font-orbitron">Data-Driven Success</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <p class="font-semibold text-cyan-400">Students Inspired</p>
+                                <div class="w-full bg-gray-700 rounded-full h-4 mt-1">
+                                    <div class="bg-gradient-to-r from-cyan-500 to-blue-400 h-4 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <p class="text-right font-bold text-white text-sm">95% feel more confident about their career choices</p>
+                            </div>
+                             <div>
+                                <p class="font-semibold text-cyan-400">Paths Opened</p>
+                                <div class="w-full bg-gray-700 rounded-full h-4 mt-1">
+                                    <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-4 rounded-full" style="width: 88%"></div>
+                                </div>
+                                 <p class="text-right font-bold text-white text-sm">Over 10,000 students guided towards the right college or career</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900/50 py-8 px-4 text-center">
+        <p>&copy; 2025 CareerQuest. All rights reserved.</p>
+    </footer>
+
+    <script type="module">
+        let scene, camera, renderer;
+        let mainPath, branches = [], icons = [];
+
+        function initHero3D() {
+            const container = document.getElementById('hero-canvas-container');
+            
+            // Scene
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x0a192f, 0.08);
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.set(0, 5, 20);
+
+            // Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            container.appendChild(renderer.domElement);
+
+            // Lights
+            const ambientLight = new THREE.AmbientLight(0x404040, 2);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0x00f6ff, 1.5);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+            const pointLight = new THREE.PointLight(0x9370DB, 3, 100); // Changed to purple
+            pointLight.position.set(-5, 2, -10);
+            scene.add(pointLight);
+
+            // Glowing Pathway
+            const pathMaterial = new THREE.MeshStandardMaterial({
+                color: 0x00f6ff,
+                emissive: 0x00c0ff,
+                emissiveIntensity: 2,
+                toneMapped: false
+            });
+            const pathGeometry = new THREE.BoxGeometry(2, 0.2, 50);
+            mainPath = new THREE.Mesh(pathGeometry, pathMaterial);
+            mainPath.position.set(0, 0, -20);
+            scene.add(mainPath);
+
+            // Branching Paths
+            const branchPositions = [
+                { x: -4, z: -30, rotY: -0.3 },
+                { x: 4, z: -30, rotY: 0.3 },
+                { x: -8, z: -50, rotY: -0.5 },
+                { x: 8, z: -50, rotY: 0.5 },
+            ];
+
+            branchPositions.forEach(pos => {
+                const branch = new THREE.Mesh(pathGeometry, pathMaterial);
+                branch.position.set(pos.x, 0, pos.z);
+                branch.rotation.y = pos.rotY;
+                branch.scale.set(0.5, 1, 1.2);
+                branches.push(branch);
+                scene.add(branch);
+            });
+
+            // Holographic Icons
+            const iconLabels = ['Science', 'Arts', 'Commerce', 'Vocational'];
+            const iconColors = [0x00bfff, 0x9c27b0, 0x4caf50, 0xf44336];
+            iconLabels.forEach((label, i) => {
+                const iconGroup = new THREE.Group();
+                const iconMaterial = new THREE.MeshBasicMaterial({ color: iconColors[i], wireframe: true });
+                const iconGeometry = new THREE.IcosahedronGeometry(0.8, 0);
+                const iconMesh = new THREE.Mesh(iconGeometry, iconMaterial);
+                
+                const sprite = createTextSprite(label);
+                sprite.position.y = 1.5;
+                
+                iconGroup.add(iconMesh);
+                iconGroup.add(sprite);
+
+                iconGroup.position.set(branchPositions[i].x * 1.5, 3, branchPositions[i].z + 10);
+                icons.push(iconGroup);
+                scene.add(iconGroup);
+            });
+
+            // Camera Animation on Load
+            gsap.from(camera.position, { z: 35, duration: 4, ease: "power3.inOut" });
+
+            // Event Listeners
+            window.addEventListener('resize', onWindowResize, false);
+            
+            animate();
+        }
+
+        function createTextSprite(message) {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            const fontSize = 32;
+            context.font = `bold ${fontSize}px Inter, sans-serif`;
+            const width = context.measureText(message).width;
+            canvas.width = width;
+            canvas.height = fontSize;
+            context.font = `bold ${fontSize}px Inter, sans-serif`;
+            context.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            context.fillText(message, 0, fontSize);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            const spriteMaterial = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            const sprite = new THREE.Sprite(spriteMaterial);
+            sprite.scale.set(width/fontSize * 0.1, 0.1, 1);
+            return sprite;
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('hero-canvas-container');
+            if(container) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        }
+        
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Animate Icons
+            const time = Date.now() * 0.0005;
+            icons.forEach((icon, i) => {
+                icon.rotation.y = time * (i % 2 === 0 ? 0.5 : -0.5);
+                icon.position.y = 3 + Math.sin(time * 2 + i) * 0.3;
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        // --- Scroll Animations ---
+        gsap.registerPlugin(ScrollTrigger);
+
+        ScrollTrigger.create({
+            trigger: 'body',
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: self => {
+                const progress = self.progress;
+                if(camera) {
+                    camera.position.z = 20 - progress * 40;
+                    camera.position.y = 5 - progress * 3;
+                    camera.rotation.x = -progress * 0.1;
+                }
+            }
+        });
+
+        // --- Globe ---
+        let globeScene, globeCamera, globeRenderer, globe;
+
+        function initGlobe() {
+            const container = document.getElementById('globe-container');
+            if (!container) return;
+
+            // Scene
+            globeScene = new THREE.Scene();
+
+            // Camera
+            globeCamera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+            globeCamera.position.z = 5;
+
+            // Renderer
+            globeRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            globeRenderer.setSize(container.clientWidth, container.clientHeight);
+            container.innerHTML = '';
+            container.appendChild(globeRenderer.domElement);
+            
+            // Globe
+            const globeGeometry = new THREE.SphereGeometry(2, 32, 32);
+            const globeMaterial = new THREE.MeshBasicMaterial({ color: 0x0a192f, wireframe: true });
+            globe = new THREE.Mesh(globeGeometry, globeMaterial);
+            globeScene.add(globe);
+            
+            const wireframe = new THREE.LineSegments(
+                new THREE.WireframeGeometry(globeGeometry),
+                new THREE.LineBasicMaterial({ color: 0x00f6ff, linewidth: 2 })
+            );
+            globe.add(wireframe);
+
+            // Pins
+            const pinGeometry = new THREE.SphereGeometry(0.05, 16, 16);
+            const pinMaterial = new THREE.MeshBasicMaterial({ color: 0x00bfff });
+            
+            // Add some random pins
+            for (let i = 0; i < 20; i++) {
+                const pin = new THREE.Mesh(pinGeometry, pinMaterial);
+                const lat = (Math.random() - 0.5) * 180;
+                const lon = (Math.random() - 0.5) * 360;
+                const phi = (90 - lat) * (Math.PI / 180);
+                const theta = (lon + 180) * (Math.PI / 180);
+
+                pin.position.x = -2 * Math.sin(phi) * Math.cos(theta);
+                pin.position.y = 2 * Math.cos(phi);
+                pin.position.z = 2 * Math.sin(phi) * Math.sin(theta);
+                
+                globe.add(pin);
+            }
+            animateGlobe();
+        }
+
+        function animateGlobe() {
+            if (!globe) return;
+            requestAnimationFrame(animateGlobe);
+            globe.rotation.y += 0.002;
+            globeRenderer.render(globeScene, globeCamera);
+        }
+
+        // --- Navbar Scroll & Mobile Menu ---
+        const navbar = document.getElementById('navbar');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Change navbar background on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Toggle mobile menu
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // Toggle icons
+            mobileMenuButton.querySelectorAll('svg').forEach(icon => icon.classList.toggle('hidden'));
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.querySelectorAll('svg').forEach(icon => {
+                    if(icon.classList.contains('block')) {
+                       icon.classList.remove('block');
+                       icon.classList.add('hidden');
+                    } else {
+                       icon.classList.remove('hidden');
+                       icon.classList.add('block');
+                    }
+                });
+                // Ensure the correct icon is showing after closing
+                mobileMenuButton.querySelector('svg:not(.hidden)').classList.add('hidden');
+                mobileMenuButton.querySelector('svg.hidden').classList.remove('hidden');
+            }
+        });
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initHero3D();
+            initGlobe();
+            initProfileDropdown();
+
+            const video = document.getElementById('background-video');
+            video.addEventListener('timeupdate', function() {
+                // Manually loop the video at 11 seconds to avoid the pause at the end
+                if (this.currentTime >= 11) {
+                    this.currentTime = 0;
+                    this.play();
+                }
+            });
+        });
+
+        // Profile Dropdown Functionality
+        function initProfileDropdown() {
+            const profileButton = document.getElementById('profileButton');
+            const profileDropdown = document.getElementById('profileDropdown');
+            let isDropdownOpen = false;
+
+            // Toggle dropdown on profile button click
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleDropdown();
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    closeDropdown();
+                }
+            });
+
+            // Close dropdown on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && isDropdownOpen) {
+                    closeDropdown();
+                }
+            });
+
+            function toggleDropdown() {
+                if (isDropdownOpen) {
+                    closeDropdown();
+                } else {
+                    openDropdown();
+                }
+            }
+
+            function openDropdown() {
+                profileDropdown.classList.add('active');
+                isDropdownOpen = true;
+                
+                // Reset and trigger animations for dropdown items
+                const items = profileDropdown.querySelectorAll('.dropdown-item');
+                items.forEach((item, index) => {
+                    item.style.animation = 'none';
+                    item.offsetHeight; // Trigger reflow
+                    item.style.animation = `slideInItem 0.5s ease forwards`;
+                    item.style.animationDelay = `${0.1 + (index * 0.05)}s`;
+                });
+            }
+
+            function closeDropdown() {
+                profileDropdown.classList.remove('active');
+                isDropdownOpen = false;
+            }
+        }
+
+        // Logout function
+        function logout() {
+            // Check if user is logged in
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userData');
+                alert('Successfully logged out!');
+                window.location.href = '/login';
+            } else {
+                alert('Please log in first!');
+                window.location.href = '/login';
+            }
+        }
+
+        // Update profile dropdown based on authentication status
+        function updateProfileDropdown() {
+            const token = localStorage.getItem('authToken');
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const profileButton = document.getElementById('profileButton');
+            
+            if (token && userData.name) {
+                // User is logged in - update profile button
+                const profileSpan = profileButton.querySelector('.font-orbitron');
+                profileSpan.textContent = userData.name;
+                
+                // Update avatar with user initials
+                const avatarImg = profileButton.querySelector('img');
+                const initials = userData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatarImg.src = `https://placehold.co/40x40/00F6FF/FFFFFF?text=${initials}`;
+                
+                // Update mobile avatar and name
+                const mobileAvatar = document.getElementById('mobileAvatar');
+                const mobileProfileName = document.getElementById('mobileProfileName');
+                if (mobileAvatar) mobileAvatar.src = `https://placehold.co/48x48/00F6FF/FFFFFF?text=${initials}`;
+                if (mobileProfileName) mobileProfileName.textContent = userData.name;
+                
+                // Hide login/signup options, show logout
+                const loginItem = document.querySelector('a[href="/login"]');
+                const signupItem = document.querySelector('a[href="/register"]');
+                const logoutItem = document.querySelector('button[onclick="logout()"]');
+                const mobileLogin = document.getElementById('mobileLogin');
+                const mobileSignup = document.getElementById('mobileSignup');
+                const mobileLogout = document.getElementById('mobileLogout');
+                
+                if (loginItem) loginItem.style.display = 'none';
+                if (signupItem) signupItem.style.display = 'none';
+                if (logoutItem) logoutItem.style.display = 'flex';
+                if (mobileLogin) mobileLogin.style.display = 'none';
+                if (mobileSignup) mobileSignup.style.display = 'none';
+                if (mobileLogout) mobileLogout.style.display = 'block';
+            } else {
+                // User is not logged in - show default state
+                const logoutItem = document.querySelector('button[onclick="logout()"]');
+                const mobileLogout = document.getElementById('mobileLogout');
+                if (logoutItem) logoutItem.style.display = 'none';
+                if (mobileLogout) mobileLogout.style.display = 'none';
+            }
+        }
+
+        // Call updateProfileDropdown when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(updateProfileDropdown, 100); // Small delay to ensure DOM is ready
+        });
+
+    </script>
+</body>
+</html>
+

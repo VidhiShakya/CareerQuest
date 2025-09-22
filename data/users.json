@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1758462482022,
+    "email": "demo@careerquest.com",
+    "password": "$2a$10$i3tACfNhvMguPoc4lQQebeM3240.kjMG06W4FS.xDLnGwVw3mhRMG",
+    "name": "Demo User",
+    "role": "student",
+    "created_at": "2025-09-21T13:48:02.022Z"
+  }
+]

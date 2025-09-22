@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Careers — CareerQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+            color: #e6f1ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        .navbar-scrolled {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 246, 255, 0.1);
+        }
+        .glow-button {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            box-shadow: 0 0 15px #00f6ff, 0 0 25px #a259ff;
+            transition: all 0.3s ease-in-out;
+        }
+        .glow-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 25px #00f6ff, 0 0 45px #a259ff;
+        }
+        .glow-button {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            box-shadow: 0 0 15px #00f6ff, 0 0 25px #a259ff;
+            transition: all 0.3s ease-in-out;
+        }
+        .glow-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 25px #00f6ff, 0 0 45px #a259ff;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            right: 0;
+            min-width: 240px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px) translateY(-10px);
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 246, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            animation: floatingMenu 3s ease-in-out infinite;
+        }
+        
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) translateY(0);
+        }
+        
+        .profile-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(0, 246, 255, 0.3);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            color: #e6f1ff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            border-radius: 0.5rem;
+            margin: 0.25rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInItem 0.3s ease forwards;
+        }
+        
+        .dropdown-item:nth-child(1) { animation-delay: 0.05s; }
+        .dropdown-item:nth-child(2) { animation-delay: 0.1s; }
+        .dropdown-item:nth-child(3) { animation-delay: 0.15s; }
+        .dropdown-item:nth-child(4) { animation-delay: 0.2s; }
+        .dropdown-item:nth-child(5) { animation-delay: 0.25s; }
+        
+        .dropdown-item:hover {
+            background: rgba(0, 246, 255, 0.1);
+            color: #00f6ff;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 246, 255, 0.2);
+        }
+        
+        .dropdown-item-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 246, 255, 0.5));
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.3), transparent);
+            margin: 0.5rem 0;
+        }
+        
+        .profile-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-button:hover .profile-avatar {
+            box-shadow: 0 0 20px rgba(0, 246, 255, 0.6), 0 0 40px rgba(162, 89, 255, 0.3);
+        }
+        
+        .profile-avatar {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animations */
+        @keyframes floatingMenu {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        @keyframes slideInItem {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .profile-dropdown {
+                right: -1rem;
+                min-width: 200px;
+                margin-top: 0.25rem;
+            }
+            
+            .dropdown-item {
+                padding: 0.875rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        .career-card {
+            background: rgba(10, 25, 47, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 320px;
+            height: 100%;
+        }
+        .career-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 246, 255, 0.6);
+            box-shadow: 0 20px 40px rgba(0, 246, 255, 0.2);
+        }
+        .career-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .career-card:hover::before {
+            left: 100%;
+        }
+        .category-badge {
+            background: linear-gradient(45deg, #00f6ff, #a259ff);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: white;
+        }
+        .skill-tag {
+            background: rgba(0, 246, 255, 0.1);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: #00f6ff;
+        }
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00f6ff, #a259ff, transparent);
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[9999] transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="/" class="flex items-center space-x-3">
+                        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00F6FF" />
+                                    <stop offset="100%" stop-color="#A259FF" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#logoGradient)" d="M50,5 C25.1,5 5,25.1 5,50 C5,74.9 25.1,95 50,95 C74.9,95 95,74.9 95,50 C95,25.1 74.9,5 50,5 Z M50,85 C30.7,85 15,69.3 15,50 C15,30.7 30.7,15 50,15 C69.3,15 85,30.7 85,50 C85,69.3 69.3,85 50,85 Z" />
+                            <path fill="url(#logoGradient)" d="M55,55 L75,75 L67,83 L47,63 C51.2,59.3 53.8,54.4 54.8,49 L65,49 L65,41 L54.8,41 C53.8,35.6 51.2,30.7 47,27 L67,7 L75,15 L55,35 C59.6,38.3 62.9,43.3 64,49 L80,49 L80,51 L64,51 C62.9,56.7 59.6,61.7 55,65 Z" transform="rotate(10 50 50)" />
+                        </svg>
+                        <span class="font-orbitron text-xl font-bold text-white">CareerQuest</span>
+                    </a>
+                </div>
+
+                <!-- Centered Desktop Links -->
+                <div class="hidden md:flex flex-grow justify-center">
+                    <div class="flex items-baseline space-x-6">
+                        <a href="/" class="nav-link text-gray-300 font-orbitron">Home</a>
+                        <a href="/quiz" class="nav-link text-gray-300 font-orbitron">Quiz</a>
+                        <a href="/careers" class="nav-link text-gray-300 font-orbitron active">Careers</a>
+                        <a href="/colleges" class="nav-link text-gray-300 font-orbitron">Colleges</a>
+                        <a href="/dashboard" class="nav-link text-gray-300 font-orbitron">Dashboard</a>
+                    </div>
+                </div>
+
+                <!-- Right Aligned Profile Button -->
+                <div class="hidden md:flex items-center relative">
+                    <button id="profileButton" class="profile-button flex items-center space-x-3 text-gray-300 hover:text-white transition-colors">
+                        <span class="font-orbitron">Profile</span>
+                        <div class="profile-avatar w-10 h-10 rounded-full bg-gray-700 overflow-hidden ring-2 ring-offset-2 ring-offset-gray-900 ring-cyan-500">
+                            <img src="https://placehold.co/40x40/9CA3AF/FFFFFF?text=P" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                    </button>
+                    
+                    <!-- Profile Dropdown Menu -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <a href="/register" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Sign Up
+                        </a>
+                        
+                        <a href="/login" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Sign In
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <a href="/dashboard" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        
+                        <a href="/quiz" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                            </svg>
+                            Take Quiz
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <button class="dropdown-item" onclick="logout()">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white p-2 rounded-md">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden navbar-scrolled" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="/" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Home</a>
+                <a href="/quiz" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Quiz</a>
+                <a href="/careers" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Careers</a>
+                <a href="/colleges" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Colleges</a>
+                <a href="/dashboard" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <!-- Main Content -->
+    <main class="pt-24 pb-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h1 class="text-5xl md:text-7xl font-orbitron font-bold mb-6">
+                    <span class="text-gradient">Explore Careers</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                    Discover exciting career paths with interactive roadmaps, salary insights, and entrance exam schedules. 
+                    Find your perfect match based on your skills, interests, and aspirations.
+                </p>
+                <div class="section-divider"></div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="mb-12 bg-gray-800/50 backdrop-blur-lg border border-cyan-500/20 rounded-2xl p-6">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <!-- Search Bar -->
+                    <div class="md:col-span-2 relative">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search careers, skills, or descriptions..." 
+                            class="w-full bg-gray-900/80 border border-cyan-500/30 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+                        >
+                        <svg class="absolute right-3 top-3 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Category Filter -->
+                    <div>
+                        <select 
+                            id="categoryFilter" 
+                            class="w-full bg-gray-900/80 border border-cyan-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+                        >
+                            <option value="">All Categories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Business">Business</option>
+                            <option value="Creative">Creative</option>
+                            <option value="Analytics">Analytics</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Salary Range Filter -->
+                    <div>
+                        <select 
+                            id="salaryFilter" 
+                            class="w-full bg-gray-900/80 border border-cyan-500/30 rounded-lg px-4 py-3 text-white focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20 focus:outline-none transition-all"
+                        >
+                            <option value="">All Salaries</option>
+                            <option value="0-800000">Below 8 LPA</option>
+                            <option value="800000-1500000">8-15 LPA</option>
+                            <option value="1500000-2500000">15-25 LPA</option>
+                            <option value="2500000-999999999">Above 25 LPA</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Filter Results Info -->
+                <div class="mt-4 text-sm text-gray-400 flex items-center justify-between">
+                    <span id="resultsCount">Loading careers...</span>
+                    <button id="clearFilters" class="text-cyan-400 hover:text-cyan-300 transition-colors">Clear Filters</button>
+                </div>
+            </div>
+
+            <!-- Career Cards Grid -->
+            <div id="careersGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Loading state -->
+                <div class="col-span-full text-center py-12">
+                    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-400 mx-auto mb-4"></div>
+                    <p class="text-gray-400">Loading career opportunities...</p>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="text-center mt-16">
+                <h2 class="text-3xl font-orbitron font-bold mb-6">Ready to Find Your Perfect Career?</h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Take our comprehensive career quiz to discover which path aligns best with your skills and interests.
+                </p>
+                <button onclick="window.location.href='/quiz'" 
+                        class="glow-button text-white px-8 py-4 rounded-full font-orbitron font-bold text-lg">
+                    Take Career Quiz
+                </button>
+            </div>
+
+            <!-- Career Roadmap Overlay -->
+            <div id="roadmapOverlay" class="fixed inset-0 bg-black/90 backdrop-blur-lg z-50 hidden items-center justify-center p-4" style="display: none;">
+                <div class="bg-gray-900/95 border border-cyan-500/30 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+                    <div class="p-6">
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 id="roadmapTitle" class="text-2xl font-orbitron font-bold text-cyan-400"></h3>
+                            <button id="closeRoadmap" class="text-gray-400 hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <!-- Roadmap Content -->
+                        <div id="roadmapContent" class="space-y-8">
+                            <!-- Content will be dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Card hover effects
+        document.querySelectorAll('.career-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        
+        // --- Navbar functionality ---
+        const navbar = document.getElementById('navbar');
+        const profileButton = document.getElementById('profileButton');
+        const profileDropdown = document.getElementById('profileDropdown');
+
+        // Global variables
+        let allCareers = [];
+        let filteredCareers = [];
+        let currentFilters = {
+            search: '',
+            category: '',
+            salary: ''
+        };
+
+        // API Base URL
+        const API_BASE = window.location.origin;
+
+        // Debounce function for search
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Format salary for display
+        function formatSalary(amount) {
+            if (amount >= 10000000) {
+                return `₹${(amount / 10000000).toFixed(1)}Cr`;
+            } else if (amount >= 100000) {
+                return `₹${(amount / 100000).toFixed(1)}L`;
+            } else {
+                return `₹${amount.toLocaleString()}`;
+            }
+        }
+
+        // Get category color
+        function getCategoryColor(category) {
+            const colors = {
+                'Technology': 'text-cyan-400 border-cyan-400/30',
+                'Business': 'text-purple-400 border-purple-400/30',
+                'Creative': 'text-pink-400 border-pink-400/30',
+                'Analytics': 'text-green-400 border-green-400/30'
+            };
+            return colors[category] || 'text-gray-400 border-gray-400/30';
+        }
+
+        // Create career card HTML
+        function createCareerCard(career) {
+            const categoryColor = getCategoryColor(career.category);
+            const salaryEntry = formatSalary(career.salaryRange.entry);
+            const salarySenior = formatSalary(career.salaryRange.senior);
+
+            return `
+                <div class="career-card group relative cursor-pointer transition-all duration-300" 
+                     data-career-id="${career.id}" 
+                     onclick="showRoadmap('${career.id}')"
+                     ontouchstart="handleTouchStart(event, '${career.id}')">
+                    <div class="p-6 h-full flex flex-col">
+                        <!-- Hover indicator -->
+                        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                            <span class="text-xs text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded-full border border-cyan-400/20">
+                                View Roadmap
+                            </span>
+                        </div>
+
+                        <!-- Category badge -->
+                        <div class="mb-4">
+                            <span class="category-badge">${career.category}</span>
+                            <span class="ml-2 text-xs px-2 py-1 rounded-full bg-green-400/10 text-green-400 border border-green-400/20">
+                                ${career.jobDemand} Demand
+                            </span>
+                        </div>
+
+                        <!-- Career title -->
+                        <h4 class="text-xl font-orbitron font-bold mb-3 ${categoryColor.split(' ')[0]}">
+                            ${career.title}
+                        </h4>
+
+                        <!-- Description -->
+                        <p class="text-gray-300 mb-4 text-sm leading-relaxed flex-grow">
+                            ${career.description}
+                        </p>
+
+                        <!-- Skills -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            ${career.skills.slice(0, 4).map(skill => `
+                                <span class="skill-tag">${skill}</span>
+                            `).join('')}
+                            ${career.skills.length > 4 ? `<span class="skill-tag opacity-60">+${career.skills.length - 4} more</span>` : ''}
+                        </div>
+
+                        <!-- Salary and growth -->
+                        <div class="flex items-center justify-between text-sm mt-auto">
+                            <div>
+                                <p class="text-gray-400">Salary Range</p>
+                                <p class="text-cyan-400 font-semibold">${salaryEntry} - ${salarySenior}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-gray-400">Growth Rate</p>
+                                <p class="text-green-400 font-semibold">+${career.growthRate}</p>
+                            </div>
+                        </div>
+
+                        <!-- Hover overlay preview -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg pointer-events-none"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Create roadmap content
+        function createRoadmapContent(career) {
+            const roadmap = career.roadmap;
+            const phases = ['education', 'entrylevel', 'midlevel', 'senior'];
+            
+            let content = `
+                <!-- Career Overview -->
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-800/50 rounded-xl p-6">
+                        <h4 class="text-lg font-orbitron font-bold text-cyan-400 mb-4">Career Overview</h4>
+                        <p class="text-gray-300 mb-4">${career.description}</p>
+                        <div class="flex flex-wrap gap-2">
+                            ${career.skills.map(skill => `
+                                <span class="skill-tag text-xs">${skill}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-800/50 rounded-xl p-6">
+                        <h4 class="text-lg font-orbitron font-bold text-purple-400 mb-4">Salary Progression</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Entry Level:</span>
+                                <span class="text-green-400 font-semibold">${formatSalary(career.salaryRange.entry)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Mid Level:</span>
+                                <span class="text-green-400 font-semibold">${formatSalary(career.salaryRange.mid)}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Senior Level:</span>
+                                <span class="text-green-400 font-semibold">${formatSalary(career.salaryRange.senior)}</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-700">
+                            <p class="text-sm text-gray-400">Growth Rate: <span class="text-green-400">+${career.growthRate}</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Roadmap Timeline -->
+                <div class="mb-8">
+                    <h4 class="text-xl font-orbitron font-bold text-cyan-400 mb-6">Career Roadmap Timeline</h4>
+                    <div class="relative">
+                        <!-- Timeline line -->
+                        <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyan-400 via-purple-400 to-pink-400"></div>
+                        
+                        ${phases.map((phase, index) => {
+                            const phaseData = roadmap[phase];
+                            const colors = ['cyan', 'blue', 'purple', 'pink'];
+                            const color = colors[index];
+                            
+                            return `
+                                <div class="relative pl-20 pb-12">
+                                    <!-- Timeline dot -->
+                                    <div class="absolute left-6 w-4 h-4 bg-${color}-400 rounded-full border-4 border-gray-900 shadow-lg"></div>
+                                    
+                                    <!-- Phase content -->
+                                    <div class="bg-gray-800/30 rounded-xl p-6 border border-${color}-400/20">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h5 class="text-lg font-orbitron font-bold text-${color}-400">${phaseData.title}</h5>
+                                            <span class="text-sm text-gray-400 bg-gray-800 px-3 py-1 rounded-full">${phaseData.duration}</span>
+                                        </div>
+                                        
+                                        <div class="space-y-4">
+                                            ${phaseData.milestones.map(milestone => `
+                                                <div class="border-l-2 border-${color}-400/30 pl-4">
+                                                    <div class="flex items-center justify-between mb-2">
+                                                        <h6 class="font-semibold text-white">${milestone.title}</h6>
+                                                        <span class="text-xs text-gray-400">${milestone.timeframe}</span>
+                                                    </div>
+                                                    <p class="text-sm text-gray-300">${milestone.description}</p>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Entrance Exams -->
+                ${career.entranceExams && career.entranceExams.length > 0 ? `
+                    <div class="mb-8">
+                        <h4 class="text-xl font-orbitron font-bold text-purple-400 mb-6">Upcoming Entrance Exams</h4>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            ${career.entranceExams.map(exam => `
+                                <div class="bg-gray-800/50 rounded-xl p-4 border border-purple-400/20">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h6 class="font-semibold text-white">${exam.name}</h6>
+                                        <span class="text-xs px-2 py-1 rounded-full ${exam.relevance === 'High' ? 'bg-green-400/20 text-green-400' : 'bg-yellow-400/20 text-yellow-400'}">${exam.relevance}</span>
+                                    </div>
+                                    <p class="text-sm text-gray-300 mb-3">${exam.description}</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${exam.dates.map(date => `
+                                            <span class="text-xs bg-purple-400/10 text-purple-400 px-2 py-1 rounded">${date}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                <!-- Additional Info -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    ${career.certifications && career.certifications.length > 0 ? `
+                        <div class="bg-gray-800/50 rounded-xl p-6">
+                            <h4 class="text-lg font-orbitron font-bold text-cyan-400 mb-4">Key Certifications</h4>
+                            <ul class="space-y-2">
+                                ${career.certifications.map(cert => `
+                                    <li class="text-sm text-gray-300 flex items-center">
+                                        <span class="w-2 h-2 bg-cyan-400 rounded-full mr-3"></span>
+                                        ${cert}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                    
+                    ${career.topCompanies && career.topCompanies.length > 0 ? `
+                        <div class="bg-gray-800/50 rounded-xl p-6">
+                            <h4 class="text-lg font-orbitron font-bold text-purple-400 mb-4">Top Companies</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${career.topCompanies.map(company => `
+                                    <span class="text-sm bg-purple-400/10 text-purple-400 px-3 py-1 rounded-full border border-purple-400/20">${company}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            return content;
+        }
+
+        // Show roadmap overlay
+        async function showRoadmap(careerId) {
+            try {
+                console.log('Showing roadmap for career:', careerId); // Debug log
+                const career = allCareers.find(c => c.id === careerId);
+                if (!career) {
+                    console.error('Career not found:', careerId);
+                    return;
+                }
+
+                document.getElementById('roadmapTitle').textContent = career.title + ' - Career Roadmap';
+                document.getElementById('roadmapContent').innerHTML = createRoadmapContent(career);
+                
+                const overlay = document.getElementById('roadmapOverlay');
+                overlay.style.display = 'flex';
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                
+                console.log('Roadmap overlay shown'); // Debug log
+            } catch (error) {
+                console.error('Error showing roadmap:', error);
+            }
+        }
+
+        // Close roadmap overlay
+        function closeRoadmap() {
+            const overlay = document.getElementById('roadmapOverlay');
+            overlay.style.display = 'none';
+            overlay.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle touch start for mobile
+        function handleTouchStart(event, careerId) {
+            // For mobile devices, convert hover to tap
+            if ('ontouchstart' in window) {
+                event.preventDefault();
+                showRoadmap(careerId);
+            }
+        }
+
+        // Apply filters
+        function applyFilters() {
+            filteredCareers = allCareers.filter(career => {
+                // Search filter
+                if (currentFilters.search) {
+                    const searchTerm = currentFilters.search.toLowerCase();
+                    const matchesSearch = 
+                        career.title.toLowerCase().includes(searchTerm) ||
+                        career.description.toLowerCase().includes(searchTerm) ||
+                        career.skills.some(skill => skill.toLowerCase().includes(searchTerm)) ||
+                        career.category.toLowerCase().includes(searchTerm);
+                    
+                    if (!matchesSearch) return false;
+                }
+
+                // Category filter
+                if (currentFilters.category && career.category !== currentFilters.category) {
+                    return false;
+                }
+
+                // Salary filter
+                if (currentFilters.salary) {
+                    const [minSalary, maxSalary] = currentFilters.salary.split('-').map(Number);
+                    const careerMidSalary = career.salaryRange.mid;
+                    
+                    if (careerMidSalary < minSalary || careerMidSalary > maxSalary) {
+                        return false;
+                    }
+                }
+
+                return true;
+            });
+
+            renderCareers();
+            updateResultsCount();
+        }
+
+        // Render careers to the grid
+        function renderCareers() {
+            const grid = document.getElementById('careersGrid');
+            
+            if (filteredCareers.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <h3 class="text-xl font-orbitron font-bold text-gray-400 mb-2">No Careers Found</h3>
+                        <p class="text-gray-500">Try adjusting your search criteria or filters</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filteredCareers.map(career => createCareerCard(career)).join('');
+        }
+
+        // Update results count
+        function updateResultsCount() {
+            const count = filteredCareers.length;
+            const total = allCareers.length;
+            const resultsText = count === total 
+                ? `Showing all ${total} careers`
+                : `Showing ${count} of ${total} careers`;
+            
+            document.getElementById('resultsCount').textContent = resultsText;
+        }
+
+        // Clear all filters
+        function clearFilters() {
+            currentFilters = { search: '', category: '', salary: '' };
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('salaryFilter').value = '';
+            filteredCareers = [...allCareers];
+            renderCareers();
+            updateResultsCount();
+        }
+
+        // Load careers from API
+        async function loadCareers() {
+            try {
+                const response = await fetch(`${API_BASE}/api/careers`);
+                if (response.ok) {
+                    allCareers = await response.json();
+                    filteredCareers = [...allCareers];
+                    renderCareers();
+                    updateResultsCount();
+                } else {
+                    throw new Error('Failed to fetch careers');
+                }
+            } catch (error) {
+                console.error('Error loading careers:', error);
+                document.getElementById('careersGrid').innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <svg class="w-16 h-16 text-red-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h3 class="text-xl font-orbitron font-bold text-red-400 mb-2">Error Loading Careers</h3>
+                        <p class="text-gray-500">Please try refreshing the page</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Search input with debounce
+            const searchInput = document.getElementById('searchInput');
+            const debouncedSearch = debounce((value) => {
+                currentFilters.search = value;
+                applyFilters();
+            }, 300);
+
+            searchInput.addEventListener('input', (e) => {
+                debouncedSearch(e.target.value);
+            });
+
+            // Category filter
+            document.getElementById('categoryFilter').addEventListener('change', (e) => {
+                currentFilters.category = e.target.value;
+                applyFilters();
+            });
+
+            // Salary filter
+            document.getElementById('salaryFilter').addEventListener('change', (e) => {
+                currentFilters.salary = e.target.value;
+                applyFilters();
+            });
+
+            // Clear filters button
+            document.getElementById('clearFilters').addEventListener('click', clearFilters);
+
+            // Roadmap overlay close button
+            document.getElementById('closeRoadmap').addEventListener('click', closeRoadmap);
+
+            // Close overlay when clicking outside
+            document.getElementById('roadmapOverlay').addEventListener('click', (e) => {
+                if (e.target.id === 'roadmapOverlay') {
+                    closeRoadmap();
+                }
+            });
+
+            // Escape key to close overlay
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeRoadmap();
+                }
+            });
+        }
+
+        // Navigation functionality - using existing variables
+        // Change navbar background on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Profile dropdown toggle
+        if (profileButton && profileDropdown) {
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('active');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    profileDropdown.classList.remove('active');
+                }
+            });
+        }
+
+        // Logout function
+        function logout() {
+            // Check if user is logged in
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userData');
+                sessionStorage.removeItem('authToken');
+                sessionStorage.removeItem('userData');
+                // Clear any cookies
+                document.cookie = 'authToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                alert('Successfully logged out!');
+                window.location.href = '/';
+            } else {
+                alert('Please log in first!');
+                window.location.href = '/login';
+            }
+        }
+
+        // Mobile menu toggle
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenuButton.querySelectorAll('svg').forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.querySelectorAll('svg').forEach(icon => {
+                        if(icon.classList.contains('block')) {
+                            icon.classList.remove('block');
+                            icon.classList.add('hidden');
+                        } else {
+                            icon.classList.remove('hidden');
+                            icon.classList.add('block');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeEventListeners();
+            loadCareers();
+        });
+    </script>
+</body>
+</html>

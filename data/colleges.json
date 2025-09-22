@@ -1,0 +1,532 @@
+[
+  {
+    "id": 1,
+    "name": "Indian Institute of Science (IISc), Bangalore",
+    "nirfRanking": {
+      "overall": 1,
+      "university": 1,
+      "engineering": 1,
+      "research": 1
+    },
+    "location": {
+      "city": "Bangalore",
+      "state": "Karnataka"
+    },
+    "established": 1909,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "Ph.D",
+      "Integrated Ph.D",
+      "M.Sc"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electronics",
+      "Mechanical Engineering",
+      "Chemical Engineering",
+      "Aerospace Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,00,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, NET",
+    "website": "https://iisc.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IISc+Bangalore",
+    "description": "Premier institute for advanced scientific and technological research and education.",
+    "highlights": [
+      "Top research institute in India",
+      "Excellent faculty-student ratio",
+      "State-of-the-art laboratories",
+      "Strong industry partnerships"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Indian Institute of Technology (IIT) Madras",
+    "nirfRanking": {
+      "overall": 2,
+      "engineering": 1,
+      "innovation": 1
+    },
+    "location": {
+      "city": "Chennai",
+      "state": "Tamil Nadu"
+    },
+    "established": 1959,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Civil Engineering",
+      "Ocean Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitm.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Madras",
+    "description": "Leading technical institute known for innovation and research excellence.",
+    "highlights": [
+      "Highest ranked engineering institute",
+      "Strong alumni network",
+      "Cutting-edge research facilities",
+      "Excellent placement record"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Indian Institute of Technology (IIT) Bombay",
+    "nirfRanking": {
+      "overall": 3,
+      "engineering": 2,
+      "innovation": 2
+    },
+    "location": {
+      "city": "Mumbai",
+      "state": "Maharashtra"
+    },
+    "established": 1958,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Aerospace Engineering",
+      "Chemical Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitb.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Bombay",
+    "description": "Premier technical institute with world-class infrastructure and faculty.",
+    "highlights": [
+      "Top engineering college",
+      "Mumbai location advantage",
+      "Strong industry connections",
+      "Excellent entrepreneurship ecosystem"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Indian Institute of Technology (IIT) Delhi",
+    "nirfRanking": {
+      "overall": 4,
+      "engineering": 3,
+      "innovation": 3
+    },
+    "location": {
+      "city": "New Delhi",
+      "state": "Delhi"
+    },
+    "established": 1961,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Civil Engineering",
+      "Biotechnology"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitd.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Delhi",
+    "description": "Leading institute for engineering and technology education in India.",
+    "highlights": [
+      "Capital city location",
+      "Strong research programs",
+      "Excellent faculty",
+      "Great placement opportunities"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Indian Institute of Technology (IIT) Kanpur",
+    "nirfRanking": {
+      "overall": 5,
+      "engineering": 4,
+      "innovation": 4
+    },
+    "location": {
+      "city": "Kanpur",
+      "state": "Uttar Pradesh"
+    },
+    "established": 1959,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Chemical Engineering",
+      "Materials Science"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitk.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Kanpur",
+    "description": "Prestigious institute known for academic excellence and innovation.",
+    "highlights": [
+      "Pioneer in computer science education",
+      "Strong research culture",
+      "Beautiful campus",
+      "Excellent student life"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Indian Institute of Technology (IIT) Kharagpur",
+    "nirfRanking": {
+      "overall": 6,
+      "engineering": 5,
+      "innovation": 5
+    },
+    "location": {
+      "city": "Kharagpur",
+      "state": "West Bengal"
+    },
+    "established": 1951,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Mining Engineering",
+      "Metallurgical Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitkgp.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Kharagpur",
+    "description": "First IIT established in India, known for its rich heritage and excellence.",
+    "highlights": [
+      "First IIT in India",
+      "Largest IIT campus",
+      "Strong alumni network globally",
+      "Diverse academic programs"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Indian Institute of Technology (IIT) Roorkee",
+    "nirfRanking": {
+      "overall": 7,
+      "engineering": 6,
+      "innovation": 6
+    },
+    "location": {
+      "city": "Roorkee",
+      "state": "Uttarakhand"
+    },
+    "established": 1847,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Civil Engineering",
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Water Resources Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitr.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Roorkee",
+    "description": "Oldest technical institute in Asia, known for civil engineering excellence.",
+    "highlights": [
+      "Oldest technical institution in Asia",
+      "Strong in civil engineering",
+      "Beautiful Himalayan foothills location",
+      "Rich historical heritage"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Indian Institute of Technology (IIT) Guwahati",
+    "nirfRanking": {
+      "overall": 8,
+      "engineering": 7,
+      "innovation": 7
+    },
+    "location": {
+      "city": "Guwahati",
+      "state": "Assam"
+    },
+    "established": 1994,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Chemical Engineering",
+      "Biotechnology"
+    ],
+    "fees": {
+      "undergraduate": "₹2,50,000/year",
+      "postgraduate": "₹3,50,000/year"
+    },
+    "admissionProcess": "JEE Advanced, GATE, CAT",
+    "website": "https://iitg.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=IIT+Guwahati",
+    "description": "Rapidly growing IIT known for innovation and scenic campus.",
+    "highlights": [
+      "Beautiful riverside campus",
+      "Growing research reputation",
+      "Strong in emerging technologies",
+      "Gateway to Northeast India"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "National Institute of Technology (NIT) Trichy",
+    "nirfRanking": {
+      "overall": 12,
+      "engineering": 9,
+      "innovation": 12
+    },
+    "location": {
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu"
+    },
+    "established": 1964,
+    "type": "Public",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "MCA"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electrical Engineering",
+      "Mechanical Engineering",
+      "Civil Engineering",
+      "Electronics Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹1,50,000/year",
+      "postgraduate": "₹2,00,000/year"
+    },
+    "admissionProcess": "JEE Main, GATE",
+    "website": "https://nitt.edu",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=NIT+Trichy",
+    "description": "Premier NIT known for engineering excellence and vibrant campus life.",
+    "highlights": [
+      "Top NIT in India",
+      "Excellent placement record",
+      "Strong technical festivals",
+      "Active alumni network"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Vellore Institute of Technology (VIT)",
+    "nirfRanking": {
+      "overall": 15,
+      "engineering": 11,
+      "innovation": 15
+    },
+    "location": {
+      "city": "Vellore",
+      "state": "Tamil Nadu"
+    },
+    "established": 1984,
+    "type": "Private",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "MCA",
+      "B.Des"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Information Technology",
+      "Electronics Engineering",
+      "Mechanical Engineering",
+      "Biotechnology"
+    ],
+    "fees": {
+      "undergraduate": "₹1,98,000/year",
+      "postgraduate": "₹2,50,000/year"
+    },
+    "admissionProcess": "VITEEE, GATE",
+    "website": "https://vit.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=VIT+Vellore",
+    "description": "Leading private university with international outlook and modern infrastructure.",
+    "highlights": [
+      "International collaborations",
+      "Modern campus facilities",
+      "Strong industry connections",
+      "Diverse student community"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Birla Institute of Technology and Science (BITS) Pilani",
+    "nirfRanking": {
+      "overall": 25,
+      "engineering": 24,
+      "innovation": 20
+    },
+    "location": {
+      "city": "Pilani",
+      "state": "Rajasthan"
+    },
+    "established": 1964,
+    "type": "Private",
+    "accreditation": "NAAC A",
+    "courses": [
+      "B.E.",
+      "M.E.",
+      "MBA",
+      "Ph.D",
+      "Dual Degree"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Electronics Engineering",
+      "Mechanical Engineering",
+      "Chemical Engineering",
+      "Biotechnology"
+    ],
+    "fees": {
+      "undergraduate": "₹4,50,000/year",
+      "postgraduate": "₹5,00,000/year"
+    },
+    "admissionProcess": "BITSAT, GATE",
+    "website": "https://bits-pilani.ac.in",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=BITS+Pilani",
+    "description": "Prestigious private institute known for academic excellence and innovation.",
+    "highlights": [
+      "No reservation policy",
+      "Strong entrepreneurial culture",
+      "Excellent placement record",
+      "International exchange programs"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Manipal Institute of Technology (MIT) Manipal",
+    "nirfRanking": {
+      "overall": 45,
+      "engineering": 35,
+      "innovation": 30
+    },
+    "location": {
+      "city": "Manipal",
+      "state": "Karnataka"
+    },
+    "established": 1957,
+    "type": "Private",
+    "accreditation": "NAAC A++",
+    "courses": [
+      "B.Tech",
+      "M.Tech",
+      "MBA",
+      "Ph.D",
+      "MCA"
+    ],
+    "specializations": [
+      "Computer Science",
+      "Information Technology",
+      "Electronics Engineering",
+      "Mechanical Engineering",
+      "Aeronautical Engineering"
+    ],
+    "fees": {
+      "undergraduate": "₹3,50,000/year",
+      "postgraduate": "₹4,00,000/year"
+    },
+    "admissionProcess": "MET, GATE",
+    "website": "https://manipal.edu",
+    "image": "https://placehold.co/400x300/0a192f/00f6ff?text=MIT+Manipal",
+    "description": "Renowned private university with state-of-the-art facilities and global exposure.",
+    "highlights": [
+      "Beautiful hill station campus",
+      "Strong international programs",
+      "Modern infrastructure",
+      "Active campus life"
+    ]
+  }
+]

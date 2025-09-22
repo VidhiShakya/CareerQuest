@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quiz - CareerQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a192f;
+            color: #e6f1ff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        .quiz-card {
+            background: linear-gradient(135deg, rgba(10, 25, 47, 0.9) 0%, rgba(16, 35, 70, 0.8) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 246, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .quiz-card:hover {
+            border-color: rgba(0, 246, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 246, 255, 0.1);
+        }
+        .navbar-scrolled {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 246, 255, 0.1);
+        }
+        .glow-button {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            box-shadow: 0 0 15px #00f6ff, 0 0 25px #a259ff;
+            transition: all 0.3s ease-in-out;
+        }
+        .glow-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 0 25px #00f6ff, 0 0 45px #a259ff;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #fff;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #00f6ff, #a259ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            top: calc(100% + 0.75rem);
+            right: 0;
+            min-width: 240px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px) translateY(-10px);
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 246, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            animation: floatingMenu 3s ease-in-out infinite;
+        }
+        
+        .profile-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) translateY(0);
+        }
+        
+        .profile-dropdown::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid rgba(0, 246, 255, 0.3);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            color: #e6f1ff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            background: none;
+            border-radius: 0.5rem;
+            margin: 0.25rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInItem 0.3s ease forwards;
+        }
+        
+        .dropdown-item:nth-child(1) { animation-delay: 0.05s; }
+        .dropdown-item:nth-child(2) { animation-delay: 0.1s; }
+        .dropdown-item:nth-child(3) { animation-delay: 0.15s; }
+        .dropdown-item:nth-child(4) { animation-delay: 0.2s; }
+        .dropdown-item:nth-child(5) { animation-delay: 0.25s; }
+        
+        .dropdown-item:hover {
+            background: rgba(0, 246, 255, 0.1);
+            color: #00f6ff;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 246, 255, 0.2);
+        }
+        
+        .dropdown-item-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-right: 0.75rem;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px rgba(0, 246, 255, 0.5));
+        }
+        
+        .dropdown-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 246, 255, 0.3), transparent);
+            margin: 0.5rem 0;
+        }
+        
+        .profile-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .profile-button:hover .profile-avatar {
+            box-shadow: 0 0 20px rgba(0, 246, 255, 0.6), 0 0 40px rgba(162, 89, 255, 0.3);
+        }
+        
+        .profile-avatar {
+            transition: all 0.3s ease;
+        }
+        
+        /* Animations */
+        @keyframes floatingMenu {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-3px); }
+        }
+        
+        @keyframes slideInItem {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .profile-dropdown {
+                right: -1rem;
+                min-width: 200px;
+                margin-top: 0.25rem;
+            }
+            
+            .dropdown-item {
+                padding: 0.875rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        .question-container {
+            background: rgba(10, 25, 47, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+        }
+        .option-btn {
+            background: linear-gradient(135deg, rgba(0, 246, 255, 0.1) 0%, rgba(0, 153, 204, 0.1) 100%);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .option-btn:hover {
+            border-color: rgba(0, 246, 255, 0.6);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(0, 246, 255, 0.2) 0%, rgba(0, 153, 204, 0.2) 100%);
+        }
+        .option-btn.selected {
+            background: linear-gradient(135deg, #00f6ff 0%, #0099cc 100%);
+            color: #0a192f;
+            border-color: #00f6ff;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #00f6ff 0%, #0099cc 100%);
+            box-shadow: 0 0 20px rgba(0, 246, 255, 0.3);
+        }
+        .result-card {
+            background: linear-gradient(135deg, rgba(0, 246, 255, 0.1) 0%, rgba(0, 153, 204, 0.1) 100%);
+            border: 1px solid rgba(0, 246, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 min-h-screen text-white font-inter">
+    <!-- Global Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[9999] transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="/" class="flex items-center space-x-3">
+                        <svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#00F6FF" />
+                                    <stop offset="100%" stop-color="#A259FF" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#logoGradient)" d="M50,5 C25.1,5 5,25.1 5,50 C5,74.9 25.1,95 50,95 C74.9,95 95,74.9 95,50 C95,25.1 74.9,5 50,5 Z M50,85 C30.7,85 15,69.3 15,50 C15,30.7 30.7,15 50,15 C69.3,15 85,30.7 85,50 C85,69.3 69.3,85 50,85 Z" />
+                            <path fill="url(#logoGradient)" d="M55,55 L75,75 L67,83 L47,63 C51.2,59.3 53.8,54.4 54.8,49 L65,49 L65,41 L54.8,41 C53.8,35.6 51.2,30.7 47,27 L67,7 L75,15 L55,35 C59.6,38.3 62.9,43.3 64,49 L80,49 L80,51 L64,51 C62.9,56.7 59.6,61.7 55,65 Z" transform="rotate(10 50 50)" />
+                        </svg>
+                        <span class="font-orbitron text-xl font-bold text-white">CareerQuest</span>
+                    </a>
+                </div>
+
+                <!-- Centered Desktop Links -->
+                <div class="hidden md:flex flex-grow justify-center">
+                    <div class="flex items-baseline space-x-6">
+                        <a href="/" class="nav-link text-gray-300 font-orbitron">Home</a>
+                        <a href="/quiz" class="nav-link text-gray-300 font-orbitron active">Quiz</a>
+                        <a href="/careers" class="nav-link text-gray-300 font-orbitron">Careers</a>
+                        <a href="/colleges" class="nav-link text-gray-300 font-orbitron">Colleges</a>
+                        <a href="/dashboard" class="nav-link text-gray-300 font-orbitron">Dashboard</a>
+                    </div>
+                </div>
+
+                <!-- Right Aligned Profile Button -->
+                <div class="hidden md:flex items-center relative">
+                    <button id="profileButton" class="profile-button flex items-center space-x-3 text-gray-300 hover:text-white transition-colors">
+                        <span class="font-orbitron">Profile</span>
+                        <div class="profile-avatar w-10 h-10 rounded-full bg-gray-700 overflow-hidden ring-2 ring-offset-2 ring-offset-gray-900 ring-cyan-500">
+                            <img src="https://placehold.co/40x40/9CA3AF/FFFFFF?text=P" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                    </button>
+                    
+                    <!-- Profile Dropdown Menu -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <a href="/register" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Sign Up
+                        </a>
+                        
+                        <a href="/login" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Sign In
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <a href="/dashboard" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                            </svg>
+                            Dashboard
+                        </a>
+                        
+                        <a href="/quiz" class="dropdown-item">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/>
+                            </svg>
+                            Take Quiz
+                        </a>
+                        
+                        <div class="dropdown-divider"></div>
+                        
+                        <button class="dropdown-item" onclick="logout()">
+                            <svg class="dropdown-item-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 00-1 1v12a1 1 0 102 0V4a1 1 0 00-1-1zm10.293 9.293a1 1 0 001.414 1.414l3-3a1 1 0 000-1.414l-3-3a1 1 0 10-1.414 1.414L14.586 9H7a1 1 0 100 2h7.586l-1.293 1.293z" clip-rule="evenodd"/>
+                            </svg>
+                            Logout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white p-2 rounded-md">
+                        <span class="sr-only">Open main menu</span>
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden navbar-scrolled" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="/" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Home</a>
+                <a href="/quiz" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Quiz</a>
+                <a href="/careers" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Careers</a>
+                <a href="/colleges" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Colleges</a>
+                <a href="/dashboard" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 rounded-md text-base font-orbitron">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="pt-24 pb-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-12 fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold font-orbitron mb-6">
+                    <span class="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+                        Career Pathfinder Quiz
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Discover your ideal career path through our comprehensive personality and interests assessment.
+                </p>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quizContainer" class="quiz-card rounded-2xl p-8">
+                <!-- Welcome Screen -->
+                <div id="welcomeScreen" class="text-center space-y-6">
+                    <div class="mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-10 h-10 text-slate-900" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"></path>
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-cyan-400 mb-4 font-orbitron">Ready to Discover Your Path?</h2>
+                        <p class="text-gray-300 text-lg">This quiz will take about 5-10 minutes and will help you identify careers that match your personality, interests, and skills.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-cyan-400 text-xl">⏱️</span>
+                            </div>
+                            <p class="text-sm text-gray-300">5-10 Minutes</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-cyan-400 text-xl">❓</span>
+                            </div>
+                            <p class="text-sm text-gray-300">15 Questions</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-cyan-500/20 rounded-full flex items-center justify-center mx-auto mb-2">
+                                <span class="text-cyan-400 text-xl">🎯</span>
+                            </div>
+                            <p class="text-sm text-gray-300">Personalized Results</p>
+                        </div>
+                    </div>
+                    
+                    <button id="startQuizBtn" class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-8 py-4 rounded-lg text-lg font-semibold font-orbitron hover:from-cyan-600 hover:to-blue-600 transition-all transform hover:scale-105">
+                        Start Quiz
+                    </button>
+                </div>
+
+                <!-- Quiz Questions -->
+                <div id="questionScreen" class="hidden">
+                    <!-- Progress Bar -->
+                    <div class="mb-8">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-cyan-400 font-semibold font-orbitron">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                            <span class="text-gray-400 text-sm"><span id="progressPercent">10%</span> Complete</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-3">
+                            <div id="progressBar" class="progress-bar h-3 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Content -->
+                    <div class="question-container rounded-xl p-6 mb-8">
+                        <h3 id="questionText" class="text-2xl font-semibold text-white mb-6 text-center">Loading question...</h3>
+                        <div id="optionsContainer" class="space-y-3">
+                            <!-- Options will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="flex justify-between">
+                        <button id="prevBtn" class="px-6 py-3 border border-gray-600 text-gray-400 rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Previous
+                        </button>
+                        <button id="nextBtn" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            Next
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Screen -->
+                <div id="resultsScreen" class="hidden text-center space-y-6">
+                    <div class="mb-8">
+                        <div class="w-20 h-20 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-slate-900 text-2xl">🎉</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-cyan-400 mb-4 font-orbitron">Your Career Profile</h2>
+                        <p class="text-gray-300">Based on your responses, here are your recommended career paths:</p>
+                    </div>
+
+                    <div id="careerResults" class="space-y-4">
+                        <!-- Career recommendations will be populated here -->
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                        <button id="retakeQuizBtn" class="px-6 py-3 border border-cyan-400 text-cyan-400 rounded-lg hover:bg-cyan-400/10 transition-all">
+                            Retake Quiz
+                        </button>
+                        <button id="viewDashboardBtn" class="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all" onclick="window.location.href='/dashboard'">
+                            View Dashboard
+                        </button>
+                        <button id="browseCollegesBtn" class="px-6 py-3 border border-blue-400 text-blue-400 rounded-lg hover:bg-blue-400/10 transition-all" onclick="window.location.href='/colleges'">
+                            Browse Colleges
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Quiz data - 10 AI-focused career questions
+        const quizQuestions = [
+            {
+                question: "What aspect of artificial intelligence interests you most?",
+                options: [
+                    { text: "Building intelligent systems and algorithms", category: "tech" },
+                    { text: "AI strategy and business implementation", category: "business" },
+                    { text: "AI-generated art and creative applications", category: "creative" },
+                    { text: "Understanding AI behavior through data analysis", category: "analytical" }
+                ]
+            },
+            {
+                question: "How would you prefer to work with AI technology?",
+                options: [
+                    { text: "Programming and developing AI models", category: "tech" },
+                    { text: "Managing AI projects and teams", category: "business" },
+                    { text: "Using AI tools for creative content", category: "creative" },
+                    { text: "Researching AI ethics and impact", category: "analytical" }
+                ]
+            },
+            {
+                question: "Which AI application excites you most?",
+                options: [
+                    { text: "Autonomous systems and robotics", category: "tech" },
+                    { text: "AI-powered business automation", category: "business" },
+                    { text: "Generative AI for art and media", category: "creative" },
+                    { text: "AI for scientific research and discovery", category: "analytical" }
+                ]
+            },
+            {
+                question: "What type of AI problem would you enjoy solving?",
+                options: [
+                    { text: "Optimizing machine learning algorithms", category: "tech" },
+                    { text: "Implementing AI solutions for business growth", category: "business" },
+                    { text: "Creating AI-assisted design tools", category: "creative" },
+                    { text: "Analyzing AI decision-making patterns", category: "analytical" }
+                ]
+            },
+            {
+                question: "How do you see AI impacting your ideal career?",
+                options: [
+                    { text: "I want to be building the AI technology", category: "tech" },
+                    { text: "I want to lead AI transformation in business", category: "business" },
+                    { text: "I want to collaborate with AI for creative work", category: "creative" },
+                    { text: "I want to study and understand AI impacts", category: "analytical" }
+                ]
+            },
+            {
+                question: "Which AI skill would you most like to develop?",
+                options: [
+                    { text: "Deep learning and neural networks", category: "tech" },
+                    { text: "AI project management and strategy", category: "business" },
+                    { text: "Prompt engineering and AI collaboration", category: "creative" },
+                    { text: "AI research methodologies and evaluation", category: "analytical" }
+                ]
+            },
+            {
+                question: "What motivates you about working in the AI field?",
+                options: [
+                    { text: "Pushing the boundaries of what's technically possible", category: "tech" },
+                    { text: "Driving business innovation with AI solutions", category: "business" },
+                    { text: "Exploring new forms of human-AI creativity", category: "creative" },
+                    { text: "Understanding the implications of AI on society", category: "analytical" }
+                ]
+            },
+            {
+                question: "How do you prefer to learn about AI?",
+                options: [
+                    { text: "Hands-on coding and model training", category: "tech" },
+                    { text: "Case studies of successful AI implementations", category: "business" },
+                    { text: "Experimenting with AI creative tools", category: "creative" },
+                    { text: "Reading research papers and studies", category: "analytical" }
+                ]
+            },
+            {
+                question: "What type of AI work environment appeals to you?",
+                options: [
+                    { text: "Tech company developing cutting-edge AI", category: "tech" },
+                    { text: "Consulting firm implementing AI for clients", category: "business" },
+                    { text: "Creative agency using AI for campaigns", category: "creative" },
+                    { text: "Research institution studying AI impacts", category: "analytical" }
+                ]
+            },
+            {
+                question: "What's your ideal role in the future of AI?",
+                options: [
+                    { text: "AI Engineer creating next-generation systems", category: "tech" },
+                    { text: "AI Product Manager bringing solutions to market", category: "business" },
+                    { text: "Creative Director leveraging AI for innovation", category: "creative" },
+                    { text: "AI Researcher advancing our understanding", category: "analytical" }
+                ]
+            }
+        ];
+
+        // AI-focused career recommendations based on categories
+        const careerRecommendations = {
+            tech: {
+                title: "AI Technology & Engineering",
+                careers: [
+                    { name: "AI/ML Engineer", description: "Design and develop machine learning models and AI systems", salary: "₹12-35 LPA" },
+                    { name: "Data Scientist", description: "Extract insights from data using AI and statistical methods", salary: "₹10-30 LPA" },
+                    { name: "Deep Learning Engineer", description: "Specialize in neural networks and deep learning algorithms", salary: "₹15-40 LPA" },
+                    { name: "AI Research Engineer", description: "Develop cutting-edge AI technologies and algorithms", salary: "₹18-45 LPA" }
+                ],
+                description: "You have strong technical aptitude for building AI systems and solving complex problems!"
+            },
+            business: {
+                title: "AI Business & Strategy",
+                careers: [
+                    { name: "AI Product Manager", description: "Lead AI product development from conception to market", salary: "₹18-50 LPA" },
+                    { name: "AI Consultant", description: "Help organizations implement AI solutions strategically", salary: "₹15-40 LPA" },
+                    { name: "AI Sales Engineer", description: "Bridge technical AI capabilities with business needs", salary: "₹12-35 LPA" },
+                    { name: "AI Strategy Director", description: "Guide organizational AI transformation and adoption", salary: "₹25-60 LPA" }
+                ],
+                description: "You show great potential for leading AI initiatives and driving business innovation!"
+            },
+            creative: {
+                title: "AI Creative & Design",
+                careers: [
+                    { name: "AI Content Creator", description: "Leverage generative AI for creative content production", salary: "₹8-25 LPA" },
+                    { name: "Prompt Engineer", description: "Design prompts and workflows for AI creative tools", salary: "₹10-30 LPA" },
+                    { name: "AI-Assisted Designer", description: "Combine traditional design with AI tools for innovation", salary: "₹7-22 LPA" },
+                    { name: "Creative AI Strategist", description: "Guide creative teams in AI tool adoption and workflows", salary: "₹12-35 LPA" }
+                ],
+                description: "Your creative thinking combined with AI tools opens exciting new possibilities!"
+            },
+            analytical: {
+                title: "AI Research & Analytics",
+                careers: [
+                    { name: "AI Research Scientist", description: "Conduct cutting-edge research in artificial intelligence", salary: "₹20-50 LPA" },
+                    { name: "AI Ethics Researcher", description: "Study the societal implications and ethics of AI systems", salary: "₹15-40 LPA" },
+                    { name: "AI Data Analyst", description: "Analyze AI system performance and behavioral patterns", salary: "₹10-28 LPA" },
+                    { name: "AI Policy Researcher", description: "Research and develop policies for AI governance", salary: "₹12-35 LPA" }
+                ],
+                description: "Your analytical mindset is perfect for understanding and advancing AI technology!"
+            }
+        };
+
+        // Quiz state
+        let currentQuestionIndex = 0;
+        let answers = [];
+        let isQuizStarted = false;
+
+        // DOM elements
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const questionScreen = document.getElementById('questionScreen');
+        const resultsScreen = document.getElementById('resultsScreen');
+        const startQuizBtn = document.getElementById('startQuizBtn');
+        const currentQuestionSpan = document.getElementById('currentQuestion');
+        const totalQuestionsSpan = document.getElementById('totalQuestions');
+        const progressPercentSpan = document.getElementById('progressPercent');
+        const progressBar = document.getElementById('progressBar');
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const retakeQuizBtn = document.getElementById('retakeQuizBtn');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            totalQuestionsSpan.textContent = quizQuestions.length;
+            updateProfileState();
+        });
+
+        // Start quiz
+        startQuizBtn.addEventListener('click', startQuiz);
+        retakeQuizBtn.addEventListener('click', restartQuiz);
+
+        function startQuiz() {
+            isQuizStarted = true;
+            welcomeScreen.classList.add('hidden');
+            questionScreen.classList.remove('hidden');
+            showQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuestionIndex = 0;
+            answers = [];
+            resultsScreen.classList.add('hidden');
+            welcomeScreen.classList.remove('hidden');
+        }
+
+        function showQuestion() {
+            const question = quizQuestions[currentQuestionIndex];
+            const questionNumber = currentQuestionIndex + 1;
+            const progressPercent = Math.round((questionNumber / quizQuestions.length) * 100);
+
+            // Update progress
+            currentQuestionSpan.textContent = questionNumber;
+            progressPercentSpan.textContent = progressPercent + '%';
+            progressBar.style.width = progressPercent + '%';
+
+            // Update question
+            questionText.textContent = question.question;
+
+            // Create options
+            optionsContainer.innerHTML = '';
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full p-4 rounded-lg text-left transition-all';
+                button.textContent = option.text;
+                button.onclick = () => selectOption(index, button);
+                optionsContainer.appendChild(button);
+            });
+
+            // Update navigation
+            prevBtn.disabled = currentQuestionIndex === 0;
+            nextBtn.disabled = true;
+            nextBtn.textContent = currentQuestionIndex === quizQuestions.length - 1 ? 'View Results' : 'Next';
+
+            // Add animation
+            questionScreen.classList.add('slide-in');
+            setTimeout(() => {
+                questionScreen.classList.remove('slide-in');
+            }, 400);
+        }
+
+        function selectOption(optionIndex, buttonElement) {
+            // Remove previous selection
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            // Add selection
+            buttonElement.classList.add('selected');
+
+            // Store answer
+            answers[currentQuestionIndex] = {
+                questionIndex: currentQuestionIndex,
+                optionIndex: optionIndex,
+                category: quizQuestions[currentQuestionIndex].options[optionIndex].category
+            };
+
+            // Enable next button
+            nextBtn.disabled = false;
+        }
+
+        // Navigation
+        prevBtn.addEventListener('click', () => {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+                
+                // Restore previous answer if exists
+                if (answers[currentQuestionIndex]) {
+                    const selectedOption = answers[currentQuestionIndex].optionIndex;
+                    const buttons = document.querySelectorAll('.option-btn');
+                    buttons[selectedOption].classList.add('selected');
+                    nextBtn.disabled = false;
+                }
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            // Calculate category scores
+            const categoryScores = { tech: 0, business: 0, creative: 0, analytical: 0 };
+            
+            answers.forEach(answer => {
+                if (answer && answer.category) {
+                    categoryScores[answer.category]++;
+                }
+            });
+
+            // Find top categories
+            const sortedCategories = Object.entries(categoryScores)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 2);
+
+            // Show results screen
+            questionScreen.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            // Display career recommendations
+            const careerResults = document.getElementById('careerResults');
+            careerResults.innerHTML = '';
+
+            sortedCategories.forEach(([category, score], index) => {
+                const recommendation = careerRecommendations[category];
+                if (recommendation) {
+                    const resultCard = document.createElement('div');
+                    resultCard.className = 'result-card rounded-xl p-6 text-left fade-in';
+                    resultCard.style.animationDelay = `${index * 0.2}s`;
+                    
+                    resultCard.innerHTML = `
+                        <div class="flex items-center mb-4">
+                            <div class="w-3 h-3 bg-cyan-400 rounded-full mr-3"></div>
+                            <h3 class="text-xl font-bold text-cyan-400 font-orbitron">${recommendation.title}</h3>
+                            <span class="ml-auto text-sm text-gray-400">${score}/${quizQuestions.length} matches</span>
+                        </div>
+                        <p class="text-gray-300 mb-4">${recommendation.description}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${recommendation.careers.map(career => `
+                                <div class="bg-slate-800/50 rounded-lg p-3">
+                                    <h4 class="font-semibold text-white">${career.name}</h4>
+                                    <p class="text-sm text-gray-400 mb-1">${career.description}</p>
+                                    <p class="text-xs text-cyan-400">${career.salary}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                    careerResults.appendChild(resultCard);
+                }
+            });
+
+            // Save results to localStorage for dashboard
+            const results = {
+                timestamp: new Date().toISOString(),
+                categoryScores,
+                topCategories: sortedCategories.map(([category]) => category),
+                recommendations: sortedCategories.map(([category]) => careerRecommendations[category])
+            };
+            
+            localStorage.setItem('quizResults', JSON.stringify(results));
+
+            // Submit to API if user is logged in
+            submitQuizResults(results);
+        }
+
+        async function submitQuizResults(results) {
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                try {
+                    const response = await fetch('/api/quiz/submit', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({
+                            responses: answers.map(a => a ? a.category : null),
+                            results: results
+                        })
+                    });
+                    
+                    if (response.ok) {
+                        console.log('Quiz results saved successfully');
+                    } else {
+                        throw new Error('API not available');
+                    }
+                } catch (error) {
+                    console.warn('Backend API not available, results saved locally only:', error);
+                    // Save results locally as fallback
+                    localStorage.setItem('quizResults', JSON.stringify({
+                        timestamp: new Date().toISOString(),
+                        responses: answers.map(a => a ? a.category : null),
+                        results: results
+                    }));
+                }
+            } else {
+                // Save results locally if not logged in
+                localStorage.setItem('quizResults', JSON.stringify({
+                    timestamp: new Date().toISOString(),
+                    responses: answers.map(a => a ? a.category : null),
+                    results: results
+                }));
+            }
+        }
+
+        // Update profile state
+        function updateProfileState() {
+            const token = localStorage.getItem('authToken');
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const profileButton = document.getElementById('profileButton');
+            
+            if (token && userData.name) {
+                const profileSpan = profileButton.querySelector('span');
+                profileSpan.textContent = userData.name;
+                
+                const avatarImg = profileButton.querySelector('img');
+                const initials = userData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+                avatarImg.src = `https://placehold.co/32x32/00F6FF/FFFFFF?text=${initials}`;
+            }
+        }
+        
+        // --- Navbar functionality ---
+        const navbar = document.getElementById('navbar');
+        const profileButton = document.getElementById('profileButton');
+        const profileDropdown = document.getElementById('profileDropdown');
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Change navbar background on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Profile dropdown toggle
+        if (profileButton && profileDropdown) {
+            profileButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('active');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!profileButton.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    profileDropdown.classList.remove('active');
+                }
+            });
+        }
+
+        // Logout function
+        function logout() {
+            // Check if user is logged in
+            const token = localStorage.getItem('authToken');
+            if (token) {
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userData');
+                sessionStorage.removeItem('authToken');
+                sessionStorage.removeItem('userData');
+                // Clear any cookies
+                document.cookie = 'authToken=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                alert('Successfully logged out!');
+                window.location.href = '/';
+            } else {
+                alert('Please log in first!');
+                window.location.href = '/login';
+            }
+        }
+
+        // Mobile menu toggle
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Toggle icons
+                mobileMenuButton.querySelectorAll('svg').forEach(icon => icon.classList.toggle('hidden'));
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.querySelectorAll('svg').forEach(icon => {
+                        if(icon.classList.contains('block')) {
+                            icon.classList.remove('block');
+                            icon.classList.add('hidden');
+                        } else {
+                            icon.classList.remove('hidden');
+                            icon.classList.add('block');
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

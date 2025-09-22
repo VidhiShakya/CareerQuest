@@ -1,0 +1,770 @@
+[
+  {
+    "id": "ai-ml-engineer",
+    "title": "AI/ML Engineer",
+    "category": "Technology",
+    "description": "Design and implement artificial intelligence systems, machine learning models, and neural networks.",
+    "skills": ["Python", "TensorFlow", "PyTorch", "Deep Learning", "Statistics", "Data Science", "Computer Vision", "NLP"],
+    "salaryRange": {
+      "entry": 800000,
+      "mid": 1500000,
+      "senior": 2500000,
+      "currency": "INR"
+    },
+    "jobDemand": "High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "4 years",
+        "milestones": [
+          {
+            "title": "Bachelor's in Computer Science/IT",
+            "description": "Strong foundation in programming and mathematics",
+            "timeframe": "Year 1-4"
+          },
+          {
+            "title": "Mathematics & Statistics",
+            "description": "Linear algebra, calculus, probability, and statistics",
+            "timeframe": "Year 2-3"
+          },
+          {
+            "title": "Programming Skills",
+            "description": "Master Python, R, and SQL for data manipulation",
+            "timeframe": "Year 2-4"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "2-3 years",
+        "milestones": [
+          {
+            "title": "Junior ML Engineer",
+            "description": "Work on supervised learning projects, data preprocessing",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "ML Model Development",
+            "description": "Build and train basic ML models, feature engineering",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Data Pipeline Creation",
+            "description": "Design data ingestion and processing pipelines",
+            "timeframe": "2-3 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "Senior ML Engineer",
+            "description": "Lead ML projects, mentor juniors, architecture decisions",
+            "timeframe": "3-5 years"
+          },
+          {
+            "title": "Deep Learning Specialization",
+            "description": "CNNs, RNNs, Transformers, computer vision, NLP",
+            "timeframe": "4-6 years"
+          },
+          {
+            "title": "MLOps Implementation",
+            "description": "Model deployment, monitoring, CI/CD for ML",
+            "timeframe": "5-7 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Principal ML Engineer",
+            "description": "Technical leadership, research, strategic decisions",
+            "timeframe": "7-10 years"
+          },
+          {
+            "title": "AI Research & Innovation",
+            "description": "Cutting-edge research, publications, patents",
+            "timeframe": "8-12 years"
+          },
+          {
+            "title": "AI Team Leadership",
+            "description": "Manage AI teams, product strategy, business impact",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "JEE Main & Advanced",
+        "description": "For B.Tech admission in top engineering colleges",
+        "dates": ["January 2026", "April 2026", "May 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "GATE Computer Science",
+        "description": "For M.Tech/PhD admission and PSU recruitment",
+        "dates": ["February 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "CAT/MAT",
+        "description": "For MBA in Analytics/Data Science",
+        "dates": ["November 2025", "December 2025"],
+        "relevance": "Medium"
+      }
+    ],
+    "certifications": [
+      "AWS Machine Learning Specialty",
+      "Google Cloud ML Engineer",
+      "Microsoft Azure AI Engineer",
+      "TensorFlow Developer Certificate"
+    ],
+    "topCompanies": ["Google", "Microsoft", "Amazon", "Meta", "Netflix", "Uber", "Flipkart", "Zomato"],
+    "workEnvironment": "Remote/Hybrid friendly, collaborative teams, research-oriented",
+    "growthRate": "25%"
+  },
+  {
+    "id": "full-stack-developer",
+    "title": "Full Stack Developer",
+    "category": "Technology",
+    "description": "Build complete web applications from frontend user interfaces to backend server architecture.",
+    "skills": ["React", "Node.js", "JavaScript", "MongoDB", "PostgreSQL", "Express.js", "HTML/CSS", "Git"],
+    "salaryRange": {
+      "entry": 600000,
+      "mid": 1200000,
+      "senior": 2000000,
+      "currency": "INR"
+    },
+    "jobDemand": "Very High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "2-4 years",
+        "milestones": [
+          {
+            "title": "Bachelor's in Computer Science/IT",
+            "description": "Programming fundamentals and computer science concepts",
+            "timeframe": "Year 1-4"
+          },
+          {
+            "title": "Web Technologies",
+            "description": "HTML, CSS, JavaScript fundamentals",
+            "timeframe": "Year 2-3"
+          },
+          {
+            "title": "Programming Languages",
+            "description": "Master JavaScript, learn backend languages (Node.js, Python, Java)",
+            "timeframe": "Year 3-4"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "1-2 years",
+        "milestones": [
+          {
+            "title": "Frontend Developer",
+            "description": "Build responsive UIs with React/Vue/Angular",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "Backend Integration",
+            "description": "Learn APIs, databases, server-side development",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Full Stack Projects",
+            "description": "Build complete applications end-to-end",
+            "timeframe": "1.5-2 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "Senior Developer",
+            "description": "Lead feature development, code reviews, mentoring",
+            "timeframe": "3-4 years"
+          },
+          {
+            "title": "Architecture & Design",
+            "description": "System design, microservices, scalability",
+            "timeframe": "4-5 years"
+          },
+          {
+            "title": "DevOps Integration",
+            "description": "CI/CD, cloud deployment, monitoring",
+            "timeframe": "4-6 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Tech Lead",
+            "description": "Technical direction, team leadership, strategy",
+            "timeframe": "6-8 years"
+          },
+          {
+            "title": "Engineering Manager",
+            "description": "People management, project delivery, business alignment",
+            "timeframe": "8-10 years"
+          },
+          {
+            "title": "Principal Engineer",
+            "description": "Technical excellence, innovation, company-wide impact",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "JEE Main & Advanced",
+        "description": "For B.Tech admission in engineering colleges",
+        "dates": ["January 2026", "April 2026", "May 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "BITSAT",
+        "description": "For admission to BITS Pilani campuses",
+        "dates": ["June 2026"],
+        "relevance": "Medium"
+      },
+      {
+        "name": "State Engineering Exams",
+        "description": "For state engineering colleges",
+        "dates": ["May 2026", "June 2026"],
+        "relevance": "Medium"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Developer",
+      "Google Cloud Developer",
+      "React Developer Certification",
+      "MongoDB Certified Developer"
+    ],
+    "topCompanies": ["Swiggy", "Razorpay", "Paytm", "BookMyShow", "Myntra", "PhonePe", "Cred", "Zerodha"],
+    "workEnvironment": "Agile teams, remote-friendly, fast-paced startups to large enterprises",
+    "growthRate": "20%"
+  },
+  {
+    "id": "product-manager",
+    "title": "Product Manager",
+    "category": "Business",
+    "description": "Lead product development from concept to launch, defining strategy and coordinating teams.",
+    "skills": ["Strategy", "Analytics", "Leadership", "User Research", "SQL", "A/B Testing", "Wireframing", "Communication"],
+    "salaryRange": {
+      "entry": 1000000,
+      "mid": 2000000,
+      "senior": 3500000,
+      "currency": "INR"
+    },
+    "jobDemand": "High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "4-6 years",
+        "milestones": [
+          {
+            "title": "Bachelor's Degree",
+            "description": "Engineering, Business, or relevant field",
+            "timeframe": "Year 1-4"
+          },
+          {
+            "title": "Business Fundamentals",
+            "description": "Marketing, economics, business strategy",
+            "timeframe": "Year 3-4"
+          },
+          {
+            "title": "Technical Understanding",
+            "description": "Basic programming, data analysis, UX principles",
+            "timeframe": "Year 4 or post-graduation"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "2-3 years",
+        "milestones": [
+          {
+            "title": "Associate Product Manager",
+            "description": "Support senior PMs, manage small features",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "User Research & Analytics",
+            "description": "Conduct user interviews, analyze data, create insights",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Feature Ownership",
+            "description": "Own small to medium features end-to-end",
+            "timeframe": "2-3 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "Product Manager",
+            "description": "Own major product areas, define roadmaps",
+            "timeframe": "3-5 years"
+          },
+          {
+            "title": "Cross-functional Leadership",
+            "description": "Lead engineering, design, and marketing teams",
+            "timeframe": "4-6 years"
+          },
+          {
+            "title": "Strategic Planning",
+            "description": "0-1 products, market analysis, competitive strategy",
+            "timeframe": "5-7 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Senior Product Manager",
+            "description": "Multiple products, team leadership, P&L responsibility",
+            "timeframe": "7-10 years"
+          },
+          {
+            "title": "Principal Product Manager",
+            "description": "Company-wide product strategy, innovation",
+            "timeframe": "8-12 years"
+          },
+          {
+            "title": "VP of Product",
+            "description": "Product organization leadership, business strategy",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "CAT",
+        "description": "For MBA admission - strong business foundation",
+        "dates": ["November 2025"],
+        "relevance": "High"
+      },
+      {
+        "name": "GMAT",
+        "description": "For international MBA programs",
+        "dates": ["Year-round"],
+        "relevance": "Medium"
+      },
+      {
+        "name": "JEE Main & Advanced",
+        "description": "For engineering background (helpful for tech PMs)",
+        "dates": ["January 2026", "April 2026"],
+        "relevance": "Medium"
+      }
+    ],
+    "certifications": [
+      "Google Analytics Certified",
+      "Certified Scrum Product Owner",
+      "Product Management Certificate (Stanford)",
+      "Google Product Manager Certificate"
+    ],
+    "topCompanies": ["Amazon", "Google", "Microsoft", "Flipkart", "Zomato", "Swiggy", "Paytm", "Ola"],
+    "workEnvironment": "Cross-functional collaboration, data-driven, user-centric, fast-paced",
+    "growthRate": "18%"
+  },
+  {
+    "id": "ux-ui-designer",
+    "title": "UX/UI Designer",
+    "category": "Creative",
+    "description": "Design intuitive user experiences and beautiful interfaces for digital products.",
+    "skills": ["Figma", "Sketch", "Adobe XD", "User Research", "Prototyping", "Design Systems", "HTML/CSS", "JavaScript"],
+    "salaryRange": {
+      "entry": 500000,
+      "mid": 1200000,
+      "senior": 1800000,
+      "currency": "INR"
+    },
+    "jobDemand": "High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "3-4 years",
+        "milestones": [
+          {
+            "title": "Design Foundation",
+            "description": "Visual design, typography, color theory",
+            "timeframe": "Year 1-2"
+          },
+          {
+            "title": "Digital Design Tools",
+            "description": "Master Figma, Adobe Creative Suite, prototyping tools",
+            "timeframe": "Year 2-3"
+          },
+          {
+            "title": "UX Principles",
+            "description": "User research, information architecture, usability",
+            "timeframe": "Year 3-4"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "1-2 years",
+        "milestones": [
+          {
+            "title": "Junior UX/UI Designer",
+            "description": "Create wireframes, mockups, and basic prototypes",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "User Research Skills",
+            "description": "Conduct user interviews, usability testing",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Design Systems",
+            "description": "Contribute to and maintain design systems",
+            "timeframe": "1.5-2 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "UX/UI Designer",
+            "description": "Lead design projects, complex user flows",
+            "timeframe": "3-4 years"
+          },
+          {
+            "title": "Cross-platform Design",
+            "description": "Web, mobile, tablet design expertise",
+            "timeframe": "4-5 years"
+          },
+          {
+            "title": "Mentoring & Leadership",
+            "description": "Guide junior designers, design reviews",
+            "timeframe": "4-6 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Senior UX Designer",
+            "description": "Strategic design decisions, team leadership",
+            "timeframe": "6-8 years"
+          },
+          {
+            "title": "Design Manager",
+            "description": "Manage design teams, hiring, process improvement",
+            "timeframe": "8-10 years"
+          },
+          {
+            "title": "Head of Design",
+            "description": "Design strategy, company-wide design culture",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "NIFT Entrance Exam",
+        "description": "For fashion and design institutes",
+        "dates": ["January 2026"],
+        "relevance": "Medium"
+      },
+      {
+        "name": "NID DAT",
+        "description": "National Institute of Design entrance",
+        "dates": ["January 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "CEED",
+        "description": "For M.Des admission in IITs",
+        "dates": ["January 2026"],
+        "relevance": "High"
+      }
+    ],
+    "certifications": [
+      "Google UX Design Certificate",
+      "Adobe Certified Expert",
+      "Interaction Design Foundation",
+      "Nielsen Norman Group UX Certification"
+    ],
+    "topCompanies": ["Razorpay", "Swiggy", "Zomato", "Flipkart", "Paytm", "Ola", "InMobi", "Freshworks"],
+    "workEnvironment": "Creative, collaborative, user-focused, design thinking culture",
+    "growthRate": "15%"
+  },
+  {
+    "id": "data-scientist",
+    "title": "Data Scientist",
+    "category": "Analytics",
+    "description": "Extract insights from complex datasets using statistical analysis and machine learning.",
+    "skills": ["Python", "R", "SQL", "Statistics", "Machine Learning", "Tableau", "Power BI", "Excel"],
+    "salaryRange": {
+      "entry": 700000,
+      "mid": 1400000,
+      "senior": 2300000,
+      "currency": "INR"
+    },
+    "jobDemand": "Very High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "4-6 years",
+        "milestones": [
+          {
+            "title": "Quantitative Background",
+            "description": "Mathematics, Statistics, Computer Science, or Engineering",
+            "timeframe": "Year 1-4"
+          },
+          {
+            "title": "Statistical Foundation",
+            "description": "Probability, statistics, hypothesis testing",
+            "timeframe": "Year 2-4"
+          },
+          {
+            "title": "Programming Skills",
+            "description": "Python/R for data analysis, SQL for databases",
+            "timeframe": "Year 3-4"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "1-3 years",
+        "milestones": [
+          {
+            "title": "Data Analyst",
+            "description": "Clean data, create reports, basic statistical analysis",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "Junior Data Scientist",
+            "description": "Build predictive models, A/B testing",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Advanced Analytics",
+            "description": "Machine learning, deep learning applications",
+            "timeframe": "2-3 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "Data Scientist",
+            "description": "End-to-end ML projects, business impact",
+            "timeframe": "3-5 years"
+          },
+          {
+            "title": "Specialized Expertise",
+            "description": "NLP, Computer Vision, or domain specialization",
+            "timeframe": "4-6 years"
+          },
+          {
+            "title": "Cross-functional Leadership",
+            "description": "Work with product, engineering, business teams",
+            "timeframe": "5-7 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Senior Data Scientist",
+            "description": "Lead data science initiatives, mentor team",
+            "timeframe": "7-9 years"
+          },
+          {
+            "title": "Principal Data Scientist",
+            "description": "Research, innovation, technical leadership",
+            "timeframe": "8-12 years"
+          },
+          {
+            "title": "Head of Data Science",
+            "description": "Data strategy, team building, business partnership",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "JEE Main & Advanced",
+        "description": "For engineering background helpful in data science",
+        "dates": ["January 2026", "April 2026"],
+        "relevance": "Medium"
+      },
+      {
+        "name": "GATE Mathematics/Statistics",
+        "description": "For M.Tech in Data Science",
+        "dates": ["February 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "CAT/XAT",
+        "description": "For MBA in Analytics",
+        "dates": ["November 2025", "January 2026"],
+        "relevance": "Medium"
+      }
+    ],
+    "certifications": [
+      "AWS Certified Machine Learning",
+      "Google Cloud Data Engineer",
+      "Microsoft Azure Data Scientist",
+      "SAS Certified Data Scientist"
+    ],
+    "topCompanies": ["Amazon", "Flipkart", "Ola", "Uber", "Netflix", "LinkedIn", "Airbnb", "Spotify"],
+    "workEnvironment": "Data-driven culture, collaborative, research-oriented, remote-friendly",
+    "growthRate": "22%"
+  },
+  {
+    "id": "cybersecurity-specialist",
+    "title": "Cybersecurity Specialist",
+    "category": "Technology",
+    "description": "Protect digital assets and networks from cyber threats and implement security measures.",
+    "skills": ["Network Security", "Ethical Hacking", "Risk Assessment", "Compliance", "Penetration Testing", "SIEM", "Incident Response"],
+    "salaryRange": {
+      "entry": 650000,
+      "mid": 1300000,
+      "senior": 2200000,
+      "currency": "INR"
+    },
+    "jobDemand": "Very High",
+    "roadmap": {
+      "education": {
+        "title": "Education Phase",
+        "duration": "4 years",
+        "milestones": [
+          {
+            "title": "Computer Science/IT Background",
+            "description": "Networking, operating systems, programming fundamentals",
+            "timeframe": "Year 1-4"
+          },
+          {
+            "title": "Security Fundamentals",
+            "description": "Cryptography, network protocols, security principles",
+            "timeframe": "Year 3-4"
+          },
+          {
+            "title": "Hands-on Labs",
+            "description": "Penetration testing, vulnerability assessment tools",
+            "timeframe": "Year 4"
+          }
+        ]
+      },
+      "entrylevel": {
+        "title": "Entry Level",
+        "duration": "2-3 years",
+        "milestones": [
+          {
+            "title": "Security Analyst",
+            "description": "Monitor security events, incident response",
+            "timeframe": "0-1 year"
+          },
+          {
+            "title": "Vulnerability Assessment",
+            "description": "Identify and assess security vulnerabilities",
+            "timeframe": "1-2 years"
+          },
+          {
+            "title": "Security Tools Expertise",
+            "description": "Master SIEM tools, penetration testing frameworks",
+            "timeframe": "2-3 years"
+          }
+        ]
+      },
+      "midlevel": {
+        "title": "Mid Level",
+        "duration": "3-5 years",
+        "milestones": [
+          {
+            "title": "Security Engineer",
+            "description": "Design security architecture, implement controls",
+            "timeframe": "3-5 years"
+          },
+          {
+            "title": "Incident Response Lead",
+            "description": "Lead security incident investigations and remediation",
+            "timeframe": "4-6 years"
+          },
+          {
+            "title": "Compliance & Risk",
+            "description": "Security audits, compliance frameworks (ISO 27001, SOC 2)",
+            "timeframe": "5-7 years"
+          }
+        ]
+      },
+      "senior": {
+        "title": "Senior Level",
+        "duration": "5+ years",
+        "milestones": [
+          {
+            "title": "Senior Security Engineer",
+            "description": "Security strategy, team leadership, advanced threats",
+            "timeframe": "7-9 years"
+          },
+          {
+            "title": "Security Architect",
+            "description": "Enterprise security design, risk management",
+            "timeframe": "8-12 years"
+          },
+          {
+            "title": "CISO/Security Director",
+            "description": "Organization-wide security strategy and governance",
+            "timeframe": "10+ years"
+          }
+        ]
+      }
+    },
+    "entranceExams": [
+      {
+        "name": "JEE Main & Advanced",
+        "description": "For Computer Science engineering programs",
+        "dates": ["January 2026", "April 2026"],
+        "relevance": "High"
+      },
+      {
+        "name": "GATE Computer Science",
+        "description": "For M.Tech in Cybersecurity",
+        "dates": ["February 2026"],
+        "relevance": "High"
+      }
+    ],
+    "certifications": [
+      "CISSP - Certified Information Systems Security Professional",
+      "CEH - Certified Ethical Hacker",
+      "CISM - Certified Information Security Manager",
+      "OSCP - Offensive Security Certified Professional"
+    ],
+    "topCompanies": ["Tata Consultancy Services", "Infosys", "Wipro", "HCL", "Tech Mahindra", "Cisco", "IBM", "Accenture"],
+    "workEnvironment": "High-stakes, continuous learning, global teams, 24/7 monitoring",
+    "growthRate": "28%"
+  }
+]

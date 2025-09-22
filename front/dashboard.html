@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CareerQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-indigo-600">CareerQuest</h1>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="text-indigo-600 border-b-2 border-indigo-500 px-1 pt-1 text-sm font-medium">Dashboard</a>
+                        <a href="quiz.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Take Quiz</a>
+                        <a href="careers.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Explore Careers</a>
+                        <a href="colleges.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Find Colleges</a>
+                        <a href="timeline.html" class="text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Timeline</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="relative">
+                        <button class="flex items-center text-sm rounded-full focus:outline-none" id="user-menu">
+                            <img class="h-8 w-8 rounded-full" src="https://via.placeholder.com/32" alt="Profile">
+                        </button>
+                    </div>
+                    <button onclick="logout()" class="text-red-500 hover:text-red-700">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900" id="welcome-message">Welcome back!</h1>
+            <p class="text-gray-600">Track your career journey and discover new opportunities</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-clipboard-check text-indigo-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Quiz Progress</dt>
+                                <dd class="text-lg font-medium text-gray-900" id="quiz-progress">0%</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-bookmark text-green-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Saved Careers</dt>
+                                <dd class="text-lg font-medium text-gray-900" id="saved-careers">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-university text-blue-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Saved Colleges</dt>
+                                <dd class="text-lg font-medium text-gray-900" id="saved-colleges">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-calendar-check text-purple-600 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Upcoming Events</dt>
+                                <dd class="text-lg font-medium text-gray-900" id="upcoming-events">0</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- RIASEC Profile Chart -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Your Personality Profile (RIASEC)</h3>
+                    <div class="h-64">
+                        <canvas id="riasecChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recommended Careers -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Recommended Careers</h3>
+                        <a href="careers.html" class="text-indigo-600 hover:text-indigo-500 text-sm font-medium">View All</a>
+                    </div>
+                    <div id="recommended-careers" class="space-y-4">
+                        <!-- Career recommendations will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Recent Activity</h3>
+                    <div id="recent-activity" class="space-y-3">
+                        <!-- Activity feed will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Next Steps -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Next Steps</h3>
+                    <div id="next-steps" class="space-y-3">
+                        <!-- Next steps will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-medium text-gray-900">Upcoming Events</h3>
+                        <a href="timeline.html" class="text-indigo-600 hover:text-indigo-500 text-sm font-medium">View All</a>
+                    </div>
+                    <div id="upcoming-events-list" class="space-y-3">
+                        <!-- Upcoming events will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white shadow rounded-lg p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button onclick="window.location.href='quiz.html'" class="w-full bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 flex items-center justify-center">
+                            <i class="fas fa-play mr-2"></i>
+                            Take Career Quiz
+                        </button>
+                        <button onclick="findNearbyColleges()" class="w-full bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            Find Nearby Colleges
+                        </button>
+                        <button onclick="window.location.href='timeline.html'" class="w-full bg-purple-600 text-white px-4 py-2 rounded-md hover:bg-purple-700 flex items-center justify-center">
+                            <i class="fas fa-calendar-plus mr-2"></i>
+                            Add Exam Date
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loading-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded-lg">
+            <div class="flex items-center">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                <span class="ml-3">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let user = null;
+        let riasecChart = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuthentication();
+            loadDashboardData();
+        });
+
+        // Check if user is authenticated
+        function checkAuthentication() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Verify token with server
+            fetch('/api/user/profile', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Invalid token');
+                }
+                return response.json();
+            })
+            .then(data => {
+                user = data.data;
+                updateWelcomeMessage();
+            })
+            .catch(error => {
+                console.error('Authentication error:', error);
+                localStorage.removeItem('authToken');
+                window.location.href = 'login.html';
+            });
+        }
+
+        // Update welcome message
+        function updateWelcomeMessage() {
+            if (user) {
+                document.getElementById('welcome-message').textContent = `Welcome back, ${user.firstName}!`;
+            }
+        }
+
+        // Load dashboard data
+        async function loadDashboardData() {
+            showLoading();
+            
+            try {
+                await Promise.all([
+                    loadUserStats(),
+                    loadRiasecProfile(),
+                    loadRecommendedCareers(),
+                    loadUpcomingEvents(),
+                    loadRecentActivity(),
+                    loadNextSteps()
+                ]);
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                showError('Failed to load dashboard data');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        // Load user statistics
+        async function loadUserStats() {
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('/api/user/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const user = data.data;
+                    
+                    // Update stats
+                    document.getElementById('quiz-progress').textContent = 
+                        user.quizResults?.length > 0 ? '100%' : '0%';
+                    document.getElementById('saved-careers').textContent = 
+                        user.savedCareers?.length || 0;
+                    document.getElementById('saved-colleges').textContent = 
+                        user.savedColleges?.length || 0;
+                }
+            } catch (error) {
+                console.error('Error loading user stats:', error);
+            }
+        }
+
+        // Load RIASEC profile
+        async function loadRiasecProfile() {
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('/api/user/profile', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const user = data.data;
+                    
+                    if (user.quizResults && user.quizResults.length > 0) {
+                        const latestResult = user.quizResults[user.quizResults.length - 1];
+                        createRiasecChart(latestResult.riasecProfile);
+                    } else {
+                        createEmptyRiasecChart();
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading RIASEC profile:', error);
+                createEmptyRiasecChart();
+            }
+        }
+
+        // Create RIASEC chart
+        function createRiasecChart(profile = null) {
+            const ctx = document.getElementById('riasecChart').getContext('2d');
+            
+            const data = profile ? [
+                profile.realistic || 0,
+                profile.investigative || 0,
+                profile.artistic || 0,
+                profile.social || 0,
+                profile.enterprising || 0,
+                profile.conventional || 0
+            ] : [0, 0, 0, 0, 0, 0];
+
+            riasecChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Realistic', 'Investigative', 'Artistic', 'Social', 'Enterprising', 'Conventional'],
+                    datasets: [{
+                        label: 'Your Profile',
+                        data: data,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(99, 102, 241, 1)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgba(99, 102, 241, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                stepSize: 20
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Create empty RIASEC chart
+        function createEmptyRiasecChart() {
+            const container = document.getElementById('riasecChart').parentElement;
+            container.innerHTML = `
+                <div class="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+                    <div class="text-center">
+                        <i class="fas fa-chart-radar text-gray-400 text-4xl mb-4"></i>
+                        <p class="text-gray-500">Take the quiz to see your personality profile</p>
+                        <button onclick="window.location.href='quiz.html'" class="mt-2 bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                            Take Quiz
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load recommended careers
+        async function loadRecommendedCareers() {
+            const container = document.getElementById('recommended-careers');
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('/api/careers/recommendations', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ limit: 3 })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const careers = data.data.recommendations;
+                    
+                    if (careers && careers.length > 0) {
+                        container.innerHTML = careers.map(item => `
+                            <div class="border rounded-lg p-4 hover:bg-gray-50">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <h4 class="font-medium text-gray-900">${item.career.title}</h4>
+                                        <p class="text-sm text-gray-600">${item.career.industryType}</p>
+                                        <div class="flex items-center mt-2">
+                                            <span class="text-sm text-green-600 font-medium">${item.matchScore}% match</span>
+                                            <span class="mx-2 text-gray-300">•</span>
+                                            <span class="text-sm text-gray-500">₹${(item.career.salary.fresher.min / 100000).toFixed(1)}L - ₹${(item.career.salary.fresher.max / 100000).toFixed(1)}L</span>
+                                        </div>
+                                    </div>
+                                    <button class="text-indigo-600 hover:text-indigo-500">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        container.innerHTML = `
+                            <div class="text-center py-8">
+                                <i class="fas fa-briefcase text-gray-400 text-3xl mb-4"></i>
+                                <p class="text-gray-500">Complete the quiz to get career recommendations</p>
+                            </div>
+                        `;
+                    }
+                } else {
+                    throw new Error('Failed to load career recommendations');
+                }
+            } catch (error) {
+                console.error('Error loading recommended careers:', error);
+                container.innerHTML = '<p class="text-gray-500">Unable to load career recommendations</p>';
+            }
+        }
+
+        // Load upcoming events
+        async function loadUpcomingEvents() {
+            const container = document.getElementById('upcoming-events-list');
+            const token = localStorage.getItem('authToken');
+            
+            try {
+                const response = await fetch('/api/timeline/upcoming?days=30', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const events = data.data.urgent.concat(data.data.upcoming).slice(0, 5);
+                    
+                    // Update upcoming events count
+                    document.getElementById('upcoming-events').textContent = data.data.total;
+                    
+                    if (events.length > 0) {
+                        container.innerHTML = events.map(event => {
+                            const eventDate = new Date(event.date);
+                            const isUrgent = data.data.urgent.includes(event);
+                            
+                            return `
+                                <div class="border-l-4 ${isUrgent ? 'border-red-400' : 'border-blue-400'} pl-3">
+                                    <div class="flex justify-between">
+                                        <h4 class="text-sm font-medium text-gray-900">${event.title}</h4>
+                                        <span class="text-xs text-gray-500">${eventDate.toLocaleDateString()}</span>
+                                    </div>
+                                    <p class="text-xs text-gray-600 mt-1">${event.category}</p>
+                                </div>
+                            `;
+                        }).join('');
+                    } else {
+                        container.innerHTML = '<p class="text-gray-500 text-sm">No upcoming events</p>';
+                    }
+                } else {
+                    throw new Error('Failed to load upcoming events');
+                }
+            } catch (error) {
+                console.error('Error loading upcoming events:', error);
+                container.innerHTML = '<p class="text-gray-500 text-sm">Unable to load events</p>';
+            }
+        }
+
+        // Load recent activity
+        function loadRecentActivity() {
+            const container = document.getElementById('recent-activity');
+            // Placeholder for recent activity
+            container.innerHTML = `
+                <div class="flex items-center text-sm text-gray-600">
+                    <i class="fas fa-clock text-gray-400 mr-3"></i>
+                    <span>Joined CareerQuest</span>
+                    <span class="ml-auto">Today</span>
+                </div>
+            `;
+        }
+
+        // Load next steps
+        function loadNextSteps() {
+            const container = document.getElementById('next-steps');
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-center text-sm">
+                        <input type="checkbox" class="mr-3 rounded">
+                        <span>Complete your profile</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <input type="checkbox" class="mr-3 rounded">
+                        <span>Take the career assessment</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <input type="checkbox" class="mr-3 rounded">
+                        <span>Explore recommended careers</span>
+                    </div>
+                    <div class="flex items-center text-sm">
+                        <input type="checkbox" class="mr-3 rounded">
+                        <span>Add important exam dates</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Find nearby colleges
+        function findNearbyColleges() {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    window.location.href = `colleges.html?lat=${lat}&lng=${lng}&nearby=true`;
+                }, function(error) {
+                    console.error("Error getting location:", error);
+                    window.location.href = 'colleges.html';
+                });
+            } else {
+                window.location.href = 'colleges.html';
+            }
+        }
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.getElementById('loading-modal').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-modal').classList.add('hidden');
+        }
+
+        function showError(message) {
+            alert(message); // Replace with better error handling
+        }
+    </script>
+</body>
+</html>
