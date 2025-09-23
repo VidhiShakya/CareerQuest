@@ -179,6 +179,10 @@ app.get('/careers', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'careers.html'));
 });
 
+app.get('/settings', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'settings.html'));
+});
+
 // API Routes
 
 // Health check
@@ -614,6 +618,115 @@ app.get('/api/user/profile', authenticateToken, (req, res) => {
         res.json(userProfile);
     } catch (error) {
         res.status(500).json({ error: 'Server error' });
+    }
+});
+
+// User Settings APIs
+// GET /api/user/settings - fetch current user details
+app.get('/api/user/settings', authenticateToken, (req, res) => {
+    try {
+        const users = readJSONFile(USERS_FILE, []);
+        const user = users.find(u => u.id === req.user.userId);
+        
+        if (!user) {
+            return res.status(404).json({ 
+                success: false, 
+                message: 'User not found' 
+            });
+        }
+        
+        const userSettings = {
+            id: user.id,
+            name: user.name || '',
+            email: user.email,
+            profileImage: user.profileImage || ''
+        };
+        
+        res.json({
+            success: true,
+            message: 'Settings retrieved successfully',
+            data: userSettings
+        });
+    } catch (error) {
+        console.error('Error fetching user settings:', error);
+        res.status(500).json({ 
+            success: false, 
+            message: 'Server error while fetching settings' 
+        });
+    }
+});
+
+// PUT /api/user/settings - update user details
+app.put('/api/user/settings', authenticateToken, (req, res) => {
+    try {
+        const { name, profileImage } = req.body;
+        
+        // Validation
+        if (!name || typeof name !== 'string') {
+            return res.status(400).json({
+                success: false,
+                message: 'Name is required and must be a string'
+            });
+        }
+        
+        if (name.length > 50) {
+            return res.status(400).json({
+                success: false,
+                message: 'Name must be 50 characters or less'
+            });
+        }
+        
+        if (profileImage && typeof profileImage !== 'string') {
+            return res.status(400).json({
+                success: false,
+                message: 'Profile image must be a valid URL string'
+            });
+        }
+        
+        // Read users
+        const users = readJSONFile(USERS_FILE, []);
+        const userIndex = users.findIndex(u => u.id === req.user.userId);
+        
+        if (userIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                message: 'User not found'
+            });
+        }
+        
+        // Update user data
+        users[userIndex].name = name.trim();
+        users[userIndex].profileImage = profileImage ? profileImage.trim() : '';
+        users[userIndex].updated_at = new Date().toISOString();
+        
+        // Save to file
+        if (!writeJSONFile(USERS_FILE, users)) {
+            return res.status(500).json({
+                success: false,
+                message: 'Failed to save user settings'
+            });
+        }
+        
+        // Return updated user data
+        const updatedUserData = {
+            id: users[userIndex].id,
+            name: users[userIndex].name,
+            email: users[userIndex].email,
+            profileImage: users[userIndex].profileImage
+        };
+        
+        res.json({
+            success: true,
+            message: 'Profile updated successfully',
+            data: updatedUserData
+        });
+        
+    } catch (error) {
+        console.error('Error updating user settings:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Server error while updating settings'
+        });
     }
 });
 
